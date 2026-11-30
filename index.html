@@ -566,9 +566,28 @@
 
     /* Live Lounge Pulse & 4-Bay Radar Box */
     .countdown-box {
+      position: relative;
+      overflow: hidden;
       margin: 26px auto 0;
       max-width: 640px;
       padding: 18px;
+    }
+    .countdown-box::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -65%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 0%, rgba(52, 211, 153, 0.08) 48%, rgba(255, 42, 60, 0.07) 60%, transparent 100%);
+      pointer-events: none;
+      animation: radarSweep 5.4s ease-in-out infinite;
+    }
+    @keyframes radarSweep {
+      0%, 62% { left: -65%; opacity: 0; }
+      72% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { left: 125%; opacity: 0; }
     }
     .countdown-label {
       font-family: var(--font-tech);
@@ -594,38 +613,68 @@
       text-transform: uppercase;
     }
     .countdown-grid {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
     }
     .bay-radar-cell {
+      width: 100%;
       background: rgba(7, 8, 13, 0.92);
       border: 1px solid var(--emerald-border);
       border-radius: var(--radius-md);
-      padding: 11px 6px;
+      padding: 10px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      justify-content: center;
+      gap: 4px;
+      color: var(--emerald-light);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
     }
+    .bay-radar-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+    }
+    .bay-radar-cell:active { transform: scale(0.97); }
     .bay-radar-cell.busy {
       border-color: var(--crimson-border);
       background: rgba(28, 10, 16, 0.92);
+      color: var(--crimson);
+    }
+    .bay-radar-cell.busy:hover {
+      box-shadow: 0 6px 18px rgba(255, 42, 60, 0.26);
+    }
+    .ps5-mini-svg {
+      width: 34px;
+      height: 44px;
+      display: block;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 0 7px currentColor);
+      animation: ps5LedBreath 2.4s ease-in-out infinite;
+    }
+    .bay-radar-cell.busy .ps5-mini-svg {
+      animation: ps5LedBreath 1.4s ease-in-out infinite;
+    }
+    @keyframes ps5LedBreath {
+      0%, 100% { filter: drop-shadow(0 0 5px currentColor); opacity: 0.92; }
+      50% { filter: drop-shadow(0 0 12px currentColor); opacity: 1; }
     }
     .bay-radar-name {
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       letter-spacing: 0.04em;
       color: #fff;
     }
     .bay-radar-status {
       font-family: var(--font-tech);
       font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      line-height: 1.15;
     }
 
     .hero-ctas {
@@ -1697,6 +1746,9 @@
       overflow: hidden;
       opacity: 0;
       transform: translate3d(0, 14px, 0);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.16s ease-out;
       animation: vipSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms) forwards;
     }
     @keyframes vipSlideUp {
@@ -1837,6 +1889,8 @@
       .respawnx-glitch::before,
       .respawnx-glitch::after,
       .ps-burst-particle,
+      .countdown-box::after,
+      .ps5-mini-svg,
       .live-dot--emerald,
       .live-dot--crimson,
       .vip-pass--active::after,
@@ -1870,6 +1924,21 @@
       </symbol>
       <symbol id="ps-sqr" viewBox="0 0 24 24">
         <rect x="4.5" y="4.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2.3" />
+      </symbol>
+      <!-- Uniform Inline SVG PS5 Console with Live LED Light-Bars -->
+      <symbol id="ps5-console" viewBox="0 0 48 64">
+        <!-- Base Stand -->
+        <ellipse cx="24" cy="59" rx="14" ry="2.6" fill="#1e2235" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+        <!-- Inner Matte Obsidian Core -->
+        <path d="M16 9 C19 6.5 29 6.5 32 9 L31 57 L17 57 Z" fill="#0d101b" />
+        <!-- Glowing Dual LED Light-Bars (Inherits Emerald/Crimson currentColor) -->
+        <path d="M15.4 10.5 C16.4 22 16.8 39 16.4 55" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+        <path d="M32.6 10.5 C31.6 22 31.2 39 31.6 55" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+        <!-- Left & Right Sculpted White PS5 Faceplates -->
+        <path d="M11 6.5 C14.5 9.5 15.8 24 15.5 56.5 L12.2 56.5 C11.4 36 10.4 18 11 6.5 Z" fill="#f1f5f9" />
+        <path d="M37 6.5 C33.5 9.5 32.2 24 32.5 56.5 L35.8 56.5 C36.6 36 37.6 18 37 6.5 Z" fill="#e2e8f0" />
+        <!-- Center Accent Line -->
+        <line x1="24" y1="13" x2="24" y2="52" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linecap="round" />
       </symbol>
     </defs>
   </svg>
@@ -1952,22 +2021,26 @@
         </div>
         <span id="lounge-sub-label" class="countdown-label">LIVE PS5 STATION RADAR &bull; REAL-TIME BAY AVAILABILITY</span>
         <div id="hero-bay-radar" class="countdown-grid">
-          <div id="hero-bay-S1" class="bay-radar-cell">
+          <button type="button" id="hero-bay-S1" class="bay-radar-cell" data-bay="S1" title="Tap to book PS5 Station 01">
+            <svg class="ps5-mini-svg" aria-hidden="true"><use href="#ps5-console"/></svg>
             <span class="bay-radar-name">PS5 01</span>
             <span class="bay-radar-status text-emerald">● FREE NOW</span>
-          </div>
-          <div id="hero-bay-S2" class="bay-radar-cell">
+          </button>
+          <button type="button" id="hero-bay-S2" class="bay-radar-cell" data-bay="S2" title="Tap to book PS5 Station 02">
+            <svg class="ps5-mini-svg" aria-hidden="true"><use href="#ps5-console"/></svg>
             <span class="bay-radar-name">PS5 02</span>
             <span class="bay-radar-status text-emerald">● FREE NOW</span>
-          </div>
-          <div id="hero-bay-S3" class="bay-radar-cell">
+          </button>
+          <button type="button" id="hero-bay-S3" class="bay-radar-cell" data-bay="S3" title="Tap to book PS5 Station 03">
+            <svg class="ps5-mini-svg" aria-hidden="true"><use href="#ps5-console"/></svg>
             <span class="bay-radar-name">PS5 03</span>
             <span class="bay-radar-status text-emerald">● FREE NOW</span>
-          </div>
-          <div id="hero-bay-S4" class="bay-radar-cell">
+          </button>
+          <button type="button" id="hero-bay-S4" class="bay-radar-cell" data-bay="S4" title="Tap to book PS5 Station 04">
+            <svg class="ps5-mini-svg" aria-hidden="true"><use href="#ps5-console"/></svg>
             <span class="bay-radar-name">PS5 04</span>
             <span class="bay-radar-status text-emerald">● FREE NOW</span>
-          </div>
+          </button>
         </div>
       </div>
 
@@ -2147,7 +2220,7 @@
             <div class="form-grid-2" style="margin-bottom:14px;">
               <div>
                 <label for="book-date" class="field-label">Select Date (10-Day Rolling Window)</label>
-                <input type="date" id="book-date" class="field-input" required />
+                <select id="book-date" class="field-select" required></select>
                 <div id="date-window-hint" class="date-window-hint"></div>
               </div>
               <div>
@@ -2440,7 +2513,12 @@
       <p class="text-muted" style="font-size:0.78rem;">Your PS5 station &amp; time window are securely locked. Screenshot or share directly on WhatsApp.</p>
       <div id="pass-details-box" class="pass-box"></div>
       <div style="display:flex;flex-direction:column;gap:9px;">
-        <a id="pass-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald" style="width:100%;">💬 SHARE PASS ON WHATSAPP</a>
+        <button type="button" id="pass-story-btn" class="btn-primary" style="width:100%;padding:11px;font-size:0.84rem;">📸 SAVE / SHARE STORY CARD (PNG)</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <a id="pass-squad-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald" style="width:100%;padding:10px 8px;font-size:0.76rem;">👥 INVITE SQUAD</a>
+          <a id="pass-cal-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width:100%;padding:10px 8px;font-size:0.76rem;">📅 CALENDAR</a>
+        </div>
+        <a id="pass-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-emerald" style="width:100%;">💬 SHARE PASS WITH CAFÉ</a>
         <button type="button" id="pass-copy-btn" class="btn-secondary" style="width:100%;padding:10px;font-size:0.82rem;">📋 COPY PASS DETAILS</button>
         <button type="button" id="pass-close-btn" class="mini-btn" style="width:100%;padding:10px;">DONE / CLOSE</button>
       </div>
@@ -2870,6 +2948,7 @@
         adminUnlocked: false,
         adminFilterDate: '',
         lastPassText: '',
+        lastBookingRecord: null,
         // Active 5-minute Priority UPI checkout hold owned by this tab
         activeHold: null,
         holdTimerInterval: null,
@@ -2887,9 +2966,7 @@
       // UTILITIES: IST TIME, DATES, FORMATTING & TOASTS
       // =========================================================================
       function getISTNowParts() {
-        const now = new Date();
-        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
-        const ist = new Date(utcMs + 5.5 * 3600000);
+        const ist = new Date(Date.now() + 5.5 * 3600000);
         const y = ist.getUTCFullYear();
         const m = String(ist.getUTCMonth() + 1).padStart(2, '0');
         const d = String(ist.getUTCDate()).padStart(2, '0');
@@ -2917,6 +2994,18 @@
         const [y, m, d] = isoDate.split('-').map(Number);
         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         return String(d).padStart(2, '0') + ' ' + months[m - 1] + ' ' + y;
+      }
+
+      function formatDateOptionLabel(isoDate, todayIST) {
+        if (!isoDate) return '';
+        const [y, m, d] = isoDate.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const dayName = days[dt.getUTCDay()];
+        const base = formatDateHuman(isoDate) + ' (' + dayName + ')';
+        if (isoDate === todayIST) return 'Today • ' + base;
+        if (isoDate === addDaysISO(todayIST, 1)) return 'Tomorrow • ' + base;
+        return base;
       }
 
       function slotIdxToMin(idx) {
@@ -2973,610 +3062,368 @@
       }
 
       // =========================================================================
-      // WEB AUDIO SYNTHESIZER SFX + PLAYSTATION SYMBOL CELEBRATION BURST
+      // WEB AUDIO SFX & PLAYSTATION SYMBOL CELEBRATION BURST
       // =========================================================================
-      function playSfx(kind) {
+      function playSfx(type) {
         if (!state.sfxEnabled) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           if (!state.audioCtx) state.audioCtx = new AudioCtx();
-          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
           const ctx = state.audioCtx;
+          if (ctx.state === 'suspended') ctx.resume();
+
           const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
 
-          const playTone = (freq, delay, dur, type, gainVal) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = type || 'triangle';
-            osc.frequency.setValueAtTime(freq, now + delay);
-            gain.gain.setValueAtTime(0.001, now + delay);
-            gain.gain.exponentialRampToValueAtTime(gainVal || 0.08, now + delay + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + dur);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now + delay);
-            osc.stop(now + delay + dur + 0.02);
-          };
-
-          if (kind === 'click') {
-            playTone(540, 0, 0.06, 'sine', 0.05);
-          } else if (kind === 'success') {
-            playTone(523.25, 0, 0.14, 'triangle', 0.09);
-            playTone(659.25, 0.09, 0.16, 'triangle', 0.09);
-            playTone(783.99, 0.18, 0.24, 'triangle', 0.1);
-            playTone(1046.5, 0.27, 0.34, 'sine', 0.09);
-          } else if (kind === 'error') {
-            playTone(210, 0, 0.14, 'sawtooth', 0.07);
-            playTone(165, 0.12, 0.2, 'sawtooth', 0.07);
+          if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(760, now + 0.055);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          } else if (type === 'success') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.08);
+            osc.frequency.setValueAtTime(783.99, now + 0.16);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+            osc.start(now);
+            osc.stop(now + 0.38);
+          } else if (type === 'error') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(140, now + 0.18);
+            gain.gain.setValueAtTime(0.07, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.start(now);
+            osc.stop(now + 0.21);
           }
-        } catch (err) {
-          // Audio blocked by browser autoplay policy
-        }
+        } catch (e) {}
       }
 
-      function triggerPsSymbolBurst() {
+      function triggerPsBurst() {
         const layer = $('ps-burst-layer');
         if (!layer) return;
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
         const symbols = ['#ps-tri', '#ps-cir', '#ps-crs', '#ps-sqr'];
-        const colors = ['#ff2a3c', '#34d399', '#fb7185', '#f8fafc'];
+        const colors = ['#ff2a3c', '#34d399', '#38bdf8', '#fb7185', '#f8fafc'];
         const frag = document.createDocumentFragment();
-        const count = 28;
 
-        for (let i = 0; i < count; i++) {
+        for (let i = 0; i < 28; i++) {
           const el = document.createElement('div');
           el.className = 'ps-burst-particle';
-          const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.32 - 0.16);
-          const dist = 110 + Math.random() * 190;
-          const tx = Math.round(Math.cos(angle) * dist);
-          const ty = Math.round(Math.sin(angle) * dist - 20);
-          const rot = Math.round((Math.random() > 0.5 ? 1 : -1) * (140 + Math.random() * 200));
-          const sz = Math.round(16 + Math.random() * 14);
-          const dur = (1.15 + Math.random() * 0.45).toFixed(2) + 's';
-          const delay = (Math.random() * 0.12).toFixed(2) + 's';
-
-          el.style.setProperty('--tx', tx + 'px');
-          el.style.setProperty('--ty', ty + 'px');
-          el.style.setProperty('--rot', rot + 'deg');
-          el.style.setProperty('--sz', sz + 'px');
-          el.style.setProperty('--dur', dur);
-          el.style.setProperty('--delay', delay);
+          const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.35;
+          const dist = 110 + Math.random() * 210;
+          const tx = Math.cos(angle) * dist;
+          const ty = Math.sin(angle) * dist;
+          el.style.setProperty('--tx', tx.toFixed(1) + 'px');
+          el.style.setProperty('--ty', ty.toFixed(1) + 'px');
+          el.style.setProperty('--rot', Math.round((Math.random() - 0.5) * 420) + 'deg');
+          el.style.setProperty('--sz', (16 + Math.round(Math.random() * 14)) + 'px');
+          el.style.setProperty('--dur', (1.05 + Math.random() * 0.55).toFixed(2) + 's');
+          el.style.setProperty('--delay', (Math.random() * 0.12).toFixed(2) + 's');
           el.style.setProperty('--clr', colors[i % colors.length]);
-
-          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-          use.setAttribute('href', symbols[i % symbols.length]);
-          svg.appendChild(use);
-          el.appendChild(svg);
+          el.innerHTML = '<svg><use href="' + symbols[i % symbols.length] + '"/></svg>';
           frag.appendChild(el);
         }
 
+        layer.innerHTML = '';
         layer.appendChild(frag);
-        setTimeout(() => {
-          layer.innerHTML = '';
-        }, 1850);
+        setTimeout(() => { layer.innerHTML = ''; }, 1900);
       }
 
       // =========================================================================
-      // LIVE LOUNGE PULSE & 4-BAY HERO RADAR (IST)
+      // LIVE LOUNGE PULSE & 4-BAY PS5 RADAR (IST ACCURATE)
       // =========================================================================
-      function updateHeroBayRadar() {
+      function updateLiveLoungePulse() {
+        const pill = $('lounge-status-pill');
+        const sub = $('lounge-sub-label');
         const { todayIST, nowMinsIST } = getISTNowParts();
-        const statusPill = $('lounge-status-pill');
-        const subLabel = $('lounge-sub-label');
+        const isOpen = nowMinsIST >= OPEN_MIN && nowMinsIST < OPEN_MIN + TOTAL_SLOTS * 30;
 
-        const isOpenHours = nowMinsIST >= OPEN_MIN && nowMinsIST < (OPEN_MIN + TOTAL_SLOTS * 30);
-        const currentSlotIdx = isOpenHours ? Math.floor((nowMinsIST - OPEN_MIN) / 30) : 0;
+        let currentSlotIdx = Math.floor((nowMinsIST - OPEN_MIN) / 30);
+        if (currentSlotIdx < 0) currentSlotIdx = 0;
+        if (currentSlotIdx >= TOTAL_SLOTS) currentSlotIdx = TOTAL_SLOTS - 1;
 
-        if (statusPill) {
-          if (isOpenHours) {
-            statusPill.textContent = '🟢 LOUNGE OPEN NOW • CLOSES 10:00 PM IST';
-            statusPill.style.borderColor = 'var(--emerald-border)';
-            statusPill.style.color = 'var(--emerald-light)';
+        if (pill) {
+          if (isOpen) {
+            pill.className = 'countdown-live-pill';
+            pill.textContent = '🟢 LOUNGE OPEN NOW • CLOSES 10:00 PM IST';
           } else {
-            statusPill.textContent = '🌙 OPENS AT 10:00 AM IST • BOOK AHEAD ONLINE';
-            statusPill.style.borderColor = 'var(--crimson-border)';
-            statusPill.style.color = '#fda4af';
+            pill.className = 'countdown-live-pill';
+            pill.style.background = 'var(--crimson-soft)';
+            pill.style.borderColor = 'var(--crimson-border)';
+            pill.style.color = '#fda4af';
+            pill.textContent = '🔴 CLOSED NOW • OPENS 10:00 AM IST';
           }
         }
 
-        if (subLabel) {
-          subLabel.textContent = isOpenHours
-            ? ('LIVE BAY RADAR (' + formatMin(slotIdxToMin(currentSlotIdx)) + ' SLOT) • INSTANT LOCK')
-            : '4 DEDICATED 43" 4K QLED PS5 STATIONS • ROLLING 10-DAY BOOKING';
+        if (sub) {
+          const slotTxt = formatMin(slotIdxToMin(currentSlotIdx));
+          sub.textContent = isOpen
+            ? 'LIVE BAY RADAR (' + slotTxt + ' IST) • TAP A PS5 TO BOOK'
+            : 'LIVE BAY RADAR • RESERVE YOUR NEXT 10:00 AM – 10:00 PM SLOT';
         }
 
+        const todayLocks = state.date === todayIST ? state.dateSlotLocks : state.todaySlotLocks;
         STATIONS.forEach((st) => {
           const cell = $('hero-bay-' + st.id);
           if (!cell) return;
+          const busy = isOpen && isStationBooked(todayIST, st.id, currentSlotIdx, 1, todayLocks, state.cloudBookings);
+          cell.classList.toggle('busy', busy);
           const statusEl = cell.querySelector('.bay-radar-status');
-          const busyNow = isOpenHours && isStationBooked(todayIST, st.id, currentSlotIdx, 1, state.todaySlotLocks, state.cloudBookings);
-          cell.classList.toggle('busy', busyNow);
           if (statusEl) {
-            statusEl.textContent = busyNow ? '● IN SESSION' : '● FREE NOW';
-            statusEl.className = 'bay-radar-status ' + (busyNow ? 'text-crimson' : 'text-emerald');
+            statusEl.className = 'bay-radar-status ' + (busy ? 'text-crimson' : 'text-emerald');
+            statusEl.textContent = busy ? '● IN SESSION' : '● FREE NOW';
           }
         });
       }
 
       function initLiveLoungePulse() {
-        updateHeroBayRadar();
-        setInterval(updateHeroBayRadar, 30000);
+        updateLiveLoungePulse();
+        setInterval(updateLiveLoungePulse, 30000);
       }
 
       // =========================================================================
-      // RENDER 10 FEATURED PS5 GAMES (LOCAL-FIRST WITH CRICKET 26 SVG)
+      // 10 FEATURED PS5 GAMES CATALOG & FAQ RENDERING
       // =========================================================================
       function renderGames() {
         const grid = $('games-grid');
         if (!grid) return;
-        grid.innerHTML = '';
 
-        const filtered = GAMES.filter((g) => state.activeGameFilter === 'all' || g.cats.includes(state.activeGameFilter));
-        filtered.forEach((game) => {
+        const filter = state.activeGameFilter || 'all';
+        const visible = filter === 'all'
+          ? GAMES
+          : GAMES.filter((g) => g.cats && g.cats.includes(filter));
+
+        grid.innerHTML = '';
+        visible.forEach((g) => {
           const card = document.createElement('article');
           card.className = 'glass-card game-card';
 
           const media = document.createElement('div');
           media.className = 'game-media';
-          media.style.background = game.grad;
+          media.style.background = g.grad;
 
-          if (game.customSvg) {
+          if (g.customSvg) {
             media.appendChild(createCricket26BannerSvg());
           } else {
-            const fb = document.createElement('div');
-            fb.className = 'game-fallback';
-            fb.innerHTML = '<span style="font-size:1.7rem;margin-bottom:4px;">🎮</span><strong class="font-display" style="font-size:0.86rem;">' + escapeHtml(game.title) + '</strong>';
-
             const img = document.createElement('img');
-            img.src = game.img;
-            img.alt = game.title + ' PS5 at RESPAWNX Mangalore';
+            img.src = g.img;
+            img.alt = g.title + ' on PS5 at RESPAWNX';
             img.loading = 'lazy';
-            img.addEventListener('error', function onImgErr() {
-              if (game.fb && img.dataset.triedFb !== '1') {
+            img.referrerPolicy = 'no-referrer';
+
+            const fallback = document.createElement('div');
+            fallback.className = 'game-fallback';
+            fallback.style.background = g.grad;
+            fallback.innerHTML =
+              '<span class="font-display" style="font-size:1.1rem;font-weight:900;color:#fff;">' + escapeHtml(g.title) + '</span>' +
+              '<span class="font-tech text-muted" style="font-size:0.76rem;letter-spacing:0.12em;margin-top:4px;">PS5 4K QLED</span>';
+
+            img.addEventListener('error', () => {
+              if (g.fb && img.dataset.triedFb !== '1') {
                 img.dataset.triedFb = '1';
-                img.src = game.fb;
+                img.src = g.fb;
               } else {
                 img.style.display = 'none';
-                fb.classList.add('show');
+                fallback.classList.add('show');
               }
             });
+
             media.appendChild(img);
-            media.appendChild(fb);
+            media.appendChild(fallback);
           }
 
           const overlay = document.createElement('div');
           overlay.className = 'game-media-overlay';
+          media.appendChild(overlay);
+
           const bLeft = document.createElement('span');
           bLeft.className = 'game-badge-left';
-          bLeft.textContent = game.badge;
+          bLeft.textContent = g.badge;
+          media.appendChild(bLeft);
+
           const bRight = document.createElement('span');
           bRight.className = 'game-badge-right';
-          bRight.textContent = game.players;
-
-          media.appendChild(overlay);
-          media.appendChild(bLeft);
+          bRight.textContent = g.players;
           media.appendChild(bRight);
 
           const body = document.createElement('div');
           body.className = 'game-body';
           body.innerHTML =
             '<div>' +
-              '<div class="game-genre">' + escapeHtml(game.genre) + '</div>' +
-              '<h3 class="game-title">' + escapeHtml(game.title) + '</h3>' +
-              '<p class="game-desc">' + escapeHtml(game.desc) + '</p>' +
+              '<div class="game-genre">' + escapeHtml(g.genre) + '</div>' +
+              '<h3 class="game-title">' + escapeHtml(g.title) + '</h3>' +
+              '<p class="game-desc">' + escapeHtml(g.desc) + '</p>' +
             '</div>' +
             '<div class="game-footer">' +
-              '<span class="text-muted">43&quot; 4K QLED</span>' +
-              '<span class="text-crimson">BOOK SLOT →</span>' +
+              '<span class="text-emerald">● 4K QLED READY</span>' +
+              '<button type="button" class="text-crimson game-book-btn" data-game="' + escapeHtml(g.title) + '">BOOK SLOT →</button>' +
             '</div>';
 
           card.appendChild(media);
           card.appendChild(body);
-          card.style.cursor = 'pointer';
-          card.addEventListener('click', () => {
-            playSfx('click');
-            const gameInput = $('player-game');
-            if (gameInput) gameInput.value = game.title;
-            const bookSection = $('book');
-            if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
-            showToast('Selected ' + game.title + ' — choose your PS5 station & time!', 'info');
-          });
-
           grid.appendChild(card);
         });
-      }
 
-      // =========================================================================
-      // TWO-LAYER ANTI-DOUBLE-BOOKING ENGINE (FIREBASE REST + If-Match ROLLBACK)
-      // =========================================================================
-      function normalizeBookingRecord(id, raw) {
-        if (!raw || typeof raw !== 'object') return null;
-        const stationId = raw.stationId || (raw.stationNum ? 'S' + raw.stationNum : 'S1');
-        let startIdx = typeof raw.startIdx === 'number' ? raw.startIdx : null;
-        if (startIdx === null && typeof raw.startMin === 'number') {
-          startIdx = Math.floor((raw.startMin - OPEN_MIN) / 30);
-        }
-        let durationBlocks = typeof raw.durationBlocks === 'number' ? raw.durationBlocks : null;
-        if (durationBlocks === null && typeof raw.durationMin === 'number') {
-          durationBlocks = Math.max(1, Math.round(raw.durationMin / 30));
-        }
-        return Object.assign({}, raw, {
-          id: raw.id || id,
-          stationId,
-          startIdx: startIdx !== null ? startIdx : 0,
-          durationBlocks: durationBlocks !== null ? durationBlocks : 2,
-          status: raw.status || 'CONFIRMED'
+        grid.querySelectorAll('.game-book-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            const inp = $('player-game');
+            if (inp) inp.value = btn.dataset.game || '';
+            const bookSection = $('book');
+            if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('Selected "' + btn.dataset.game + '" — pick your slot below!', 'info');
+          });
+        });
+
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+          if (btn.dataset.bound !== '1') {
+            btn.dataset.bound = '1';
+            btn.addEventListener('click', () => {
+              playSfx('click');
+              state.activeGameFilter = btn.dataset.filter || 'all';
+              document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderGames();
+            });
+          }
         });
       }
 
-      function isStationBooked(dateStr, stationId, startIdx, durationBlocks, slotLocksObj, bookingsObj) {
-        const endIdx = startIdx + durationBlocks;
-        const stLocks = (slotLocksObj && slotLocksObj[stationId]) || {};
-        for (let idx = startIdx; idx < endIdx; idx++) {
-          if (stLocks[idx] !== undefined && stLocks[idx] !== null) {
-            return true;
-          }
-        }
-        if (bookingsObj && typeof bookingsObj === 'object') {
-          const all = Object.entries(bookingsObj);
-          for (let i = 0; i < all.length; i++) {
-            const [bId, raw] = all[i];
-            const b = normalizeBookingRecord(bId, raw);
-            if (!b || b.status === 'CANCELLED' || b.date !== dateStr || b.stationId !== stationId) continue;
-            const bStart = b.startIdx;
-            const bEnd = b.startIdx + b.durationBlocks;
-            if (startIdx < bEnd && endIdx > bStart) {
-              return true;
-            }
-          }
-        }
-        return false;
-      }
+      function renderFaqs() {
+        const list = $('faq-list');
+        if (!list) return;
+        list.innerHTML = FAQS.map((item, idx) => (
+          '<div class="glass-card faq-item">' +
+            '<button type="button" class="faq-toggle" aria-expanded="' + (idx === 0 ? 'true' : 'false') + '" data-faq="' + idx + '">' +
+              '<span>' + escapeHtml(item.q) + '</span>' +
+              '<span class="text-crimson faq-icon" style="font-size:1.15rem;">' + (idx === 0 ? '−' : '+') + '</span>' +
+            '</button>' +
+            '<div class="faq-body ' + (idx === 0 ? '' : 'hidden') + '" id="faq-body-' + idx + '">' +
+              escapeHtml(item.a) +
+            '</div>' +
+          '</div>'
+        )).join('');
 
-      function isStationHeldByOther(dateStr, stationId, startIdx, durationBlocks, slotHoldsObj) {
-        const endIdx = startIdx + durationBlocks;
-        const stHolds = (slotHoldsObj && slotHoldsObj[stationId]) || {};
-        const now = Date.now();
-        const myToken = state.activeHold && state.activeHold.date === dateStr && state.activeHold.stationId === stationId
-          ? state.activeHold.holdToken
-          : null;
-
-        for (let idx = startIdx; idx < endIdx; idx++) {
-          const h = stHolds[idx];
-          if (h && typeof h === 'object' && Number(h.expiresAt) > now) {
-            if (!myToken || h.holdToken !== myToken) {
-              return true;
-            }
-          }
-        }
-        return false;
-      }
-
-      // Layer 2 Atomic Claim: PUT /slotLocks/{date}/{stationId}/{slotIdx}.json with 'If-Match': 'null_etag'
-      async function atomicClaimSlotBlocks(dateStr, stationId, startIdx, durationBlocks, lockMeta) {
-        const claimedIndices = [];
-        for (let offset = 0; offset < durationBlocks; offset++) {
-          const slotIdx = startIdx + offset;
-          const url = FB_URL + '/slotLocks/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + slotIdx + '.json';
-          try {
-            const res = await fetch(url, {
-              method: 'PUT',
-              headers: {
-                'Content-Type': 'application/json',
-                'If-Match': 'null_etag'
-              },
-              body: JSON.stringify(Object.assign({}, lockMeta, { slotIdx }))
-            });
-
-            if (res.status === 412 || !res.ok) {
-              await rollbackSlotBlocks(dateStr, stationId, claimedIndices);
-              return { ok: false, conflictSlotIdx: slotIdx, status: res.status };
-            }
-            claimedIndices.push(slotIdx);
-          } catch (networkErr) {
-            await rollbackSlotBlocks(dateStr, stationId, claimedIndices);
-            return { ok: false, error: networkErr };
-          }
-        }
-        return { ok: true, claimedIndices };
-      }
-
-      async function rollbackSlotBlocks(dateStr, stationId, indices) {
-        if (!indices || !indices.length) return;
-        await Promise.all(indices.map((slotIdx) => {
-          const url = FB_URL + '/slotLocks/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + slotIdx + '.json';
-          return fetch(url, { method: 'DELETE' }).catch(() => {});
-        }));
-      }
-
-      // Exclusive 5-Minute Priority UPI Hold (slotHolds)
-      async function releaseActiveUpiHold(silent) {
-        if (state.holdTimerInterval) {
-          clearInterval(state.holdTimerInterval);
-          state.holdTimerInterval = null;
-        }
-        const hold = state.activeHold;
-        state.activeHold = null;
-        if (!hold) return;
-
-        await Promise.all(hold.claimedIndices.map((slotIdx) => {
-          const url = FB_URL + '/slotHolds/' + encodeURIComponent(hold.date) + '/' + encodeURIComponent(hold.stationId) + '/' + slotIdx + '.json';
-          return fetch(url, { method: 'DELETE' }).catch(() => {});
-        }));
-
-        if (!silent) {
-          showToast('Priority UPI checkout hold released.', 'info');
-        }
-      }
-
-      function startUpiHoldCountdown() {
-        if (state.holdTimerInterval) clearInterval(state.holdTimerInterval);
-        const updateTick = () => {
-          const timerEl = $('upi-hold-timer');
-          if (!state.activeHold) {
-            if (state.holdTimerInterval) clearInterval(state.holdTimerInterval);
-            return;
-          }
-          const remMs = state.activeHold.expiresAt - Date.now();
-          if (remMs <= 0) {
-            releaseActiveUpiHold(true);
-            state.holdType = 'STANDARD';
-            syncHoldTypeUI();
-            showToast('5-minute Priority UPI hold expired. Please re-select Priority UPI Lock to pay.', 'warning');
-            fetchLiveAvailability({ silent: true });
-            return;
-          }
-          const totalSec = Math.ceil(remMs / 1000);
-          const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
-          const ss = String(totalSec % 60).padStart(2, '0');
-          if (timerEl) timerEl.textContent = mm + ':' + ss;
-        };
-        updateTick();
-        state.holdTimerInterval = setInterval(updateTick, 1000);
-      }
-
-      async function acquirePriorityUpiHold() {
-        const dateStr = state.date;
-        const stationId = state.stationId;
-        const startIdx = state.startIdx;
-        const durationBlocks = state.durationBlocks;
-
-        if (
-          state.activeHold &&
-          state.activeHold.date === dateStr &&
-          state.activeHold.stationId === stationId &&
-          state.activeHold.startIdx === startIdx &&
-          state.activeHold.durationBlocks === durationBlocks &&
-          state.activeHold.expiresAt > Date.now()
-        ) {
-          return true;
-        }
-
-        if (state.activeHold) {
-          await releaseActiveUpiHold(true);
-        }
-
-        await fetchLiveAvailability({ date: dateStr, silent: true });
-        if (isStationBooked(dateStr, stationId, startIdx, durationBlocks, state.dateSlotLocks, state.cloudBookings)) {
-          showConflictBanner(stationId + ' is already booked for this time slot. Please choose another station.');
-          return false;
-        }
-        if (isStationHeldByOther(dateStr, stationId, startIdx, durationBlocks, state.dateSlotHolds)) {
-          showConflictBanner('Another player is currently completing Priority UPI checkout for ' + stationId + '. Please wait or pick another station.');
-          return false;
-        }
-
-        const holdToken = 'HLD-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
-        const expiresAt = Date.now() + HOLD_DURATION_MS;
-        const claimed = [];
-
-        for (let offset = 0; offset < durationBlocks; offset++) {
-          const slotIdx = startIdx + offset;
-          const url = FB_URL + '/slotHolds/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + slotIdx + '.json';
-          try {
-            const getRes = await fetch(url);
-            const existing = getRes.ok ? await getRes.json() : null;
-            if (existing && Number(existing.expiresAt) > Date.now() && existing.holdToken !== holdToken) {
-              await Promise.all(claimed.map((idx) => fetch(FB_URL + '/slotHolds/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + idx + '.json', { method: 'DELETE' }).catch(() => {})));
-              showConflictBanner('Someone else just locked Priority UPI checkout for ' + stationId + ' a split-second ago! Do NOT pay UPI — pick another station.');
-              await fetchLiveAvailability({ date: dateStr, silent: true });
-              return false;
-            }
-
-            const putRes = await fetch(url, {
-              method: 'PUT',
-              headers: {
-                'Content-Type': 'application/json',
-                'If-Match': existing ? '*' : 'null_etag'
-              },
-              body: JSON.stringify({ holdToken, expiresAt, stationId, slotIdx })
-            });
-
-            if (putRes.status === 412 || !putRes.ok) {
-              await Promise.all(claimed.map((idx) => fetch(FB_URL + '/slotHolds/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + idx + '.json', { method: 'DELETE' }).catch(() => {})));
-              showConflictBanner('Another player grabbed Priority UPI checkout for ' + stationId + ' at the exact same moment! Do NOT pay UPI — choose another bay.');
-              await fetchLiveAvailability({ date: dateStr, silent: true });
-              return false;
-            }
-            claimed.push(slotIdx);
-          } catch (err) {
-            await Promise.all(claimed.map((idx) => fetch(FB_URL + '/slotHolds/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + idx + '.json', { method: 'DELETE' }).catch(() => {})));
-            showToast('Network error while holding station for UPI. Try again.', 'error');
-            return false;
-          }
-        }
-
-        state.activeHold = {
-          holdToken,
-          date: dateStr,
-          stationId,
-          startIdx,
-          durationBlocks,
-          claimedIndices: claimed,
-          expiresAt
-        };
-        startUpiHoldCountdown();
-        return true;
+        list.querySelectorAll('.faq-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            playSfx('click');
+            const idx = btn.dataset.faq;
+            const body = $('faq-body-' + idx);
+            const icon = btn.querySelector('.faq-icon');
+            if (!body) return;
+            const isHidden = body.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+            if (icon) icon.textContent = isHidden ? '+' : '−';
+          });
+        });
       }
 
       // =========================================================================
-      // LIVE FIREBASE SYNC (slotLocks, slotHolds, bookings, settings)
+      // ROLLING 10-DAY DATE WINDOW, START TIME & DURATION CONTROLS
       // =========================================================================
-      async function fetchLiveAvailability(opts) {
-        const targetDate = (opts && opts.date) ? opts.date : state.date;
-        const { todayIST } = getISTNowParts();
-        const badge = $('cloud-sync-badge');
+      function syncBookingDateWindow(preserveSelection) {
+        const { minDate, maxDate, todayIST } = getRollingWindow();
+        const selectEl = $('book-date');
+        const hintEl = $('date-window-hint');
 
-        try {
-          const reqs = [
-            fetch(FB_URL + '/slotLocks/' + encodeURIComponent(targetDate) + '.json'),
-            fetch(FB_URL + '/slotHolds/' + encodeURIComponent(targetDate) + '.json'),
-            fetch(FB_URL + '/bookings.json'),
-            fetch(FB_URL + '/settings.json')
-          ];
-          if (targetDate !== todayIST) {
-            reqs.push(fetch(FB_URL + '/slotLocks/' + encodeURIComponent(todayIST) + '.json'));
+        if (selectEl) {
+          const opts = [];
+          for (let i = 0; i <= ROLLING_DAYS; i++) {
+            const iso = addDaysISO(minDate, i);
+            opts.push('<option value="' + iso + '">' + escapeHtml(formatDateOptionLabel(iso, todayIST)) + '</option>');
           }
+          selectEl.innerHTML = opts.join('');
 
-          const responses = await Promise.all(reqs);
-          const payloads = await Promise.all(responses.map((r) => (r.ok ? r.json() : null)));
-          const [locksData, holdsData, bookingsData, settingsData, todayLocksData] = payloads;
-
-          if (targetDate === state.date) {
-            state.dateSlotLocks = locksData || {};
-            state.dateSlotHolds = holdsData || {};
-          }
-          state.todaySlotLocks = (targetDate === todayIST ? locksData : todayLocksData) || {};
-          state.cloudBookings = bookingsData || {};
-
-          if (settingsData && typeof settingsData === 'object') {
-            if (typeof settingsData.snacksEnabled === 'boolean') {
-              state.snacksEnabled = settingsData.snacksEnabled;
-            }
-            if (Array.isArray(settingsData.menuItems) && settingsData.menuItems.length > 0) {
-              state.menuItems = settingsData.menuItems.map((it, i) => ({
-                id: it.id || 'item-' + i,
-                name: String(it.name || 'Item'),
-                emoji: it.emoji || '🍋',
-                category: it.category || 'SNACK',
-                price: Math.max(1, Number(it.price) || 20),
-                inStock: it.inStock !== false && (it.stockQty === null || it.stockQty === undefined || Number(it.stockQty) > 0),
-                stockQty: it.stockQty === null || it.stockQty === undefined || it.stockQty === '' ? null : Math.max(0, parseInt(it.stockQty, 10))
-              }));
-            }
-          }
-
-          if (badge) {
-            badge.className = 'badge badge-green';
-            badge.textContent = '● LIVE FIREBASE SYNC';
-          }
-
-          renderStations();
-          renderSnacksSection();
-          updateSummary();
-          updateHeroBayRadar();
-          updateMyBookingsTriggers();
-          if (state.mySheetOpen) {
-            renderMyBookingsList();
-          }
-
-          if (state.adminUnlocked) {
-            renderAdminMenuManager();
-            renderAdminBookings();
-          }
-        } catch (err) {
-          if (badge) {
-            badge.className = 'badge badge-amber';
-            badge.textContent = '● OFFLINE / RETRYING';
-          }
-        }
-      }
-
-      // =========================================================================
-      // DATE, START TIME & DURATION CONTROLS (ROLLING 10-DAY IST LOCK)
-      // =========================================================================
-      function syncBookingDateWindow(resetToMin) {
-        const { minDate, maxDate } = getRollingWindow();
-        const dateInput = $('book-date');
-        const hint = $('date-window-hint');
-
-        if (dateInput) {
-          dateInput.min = minDate;
-          dateInput.max = maxDate;
-          if (resetToMin || !state.date || state.date < minDate || state.date > maxDate) {
+          if (!preserveSelection || !state.date || state.date < minDate || state.date > maxDate) {
             state.date = minDate;
           }
-          dateInput.value = state.date;
+          selectEl.value = state.date;
         }
-        if (hint) {
-          hint.textContent = 'Booking window: ' + formatDateHuman(minDate) + ' – ' + formatDateHuman(maxDate);
+
+        if (hintEl) {
+          hintEl.textContent = 'Booking window: ' + formatDateHuman(minDate) + ' – ' + formatDateHuman(maxDate);
         }
+
         populateStartTimeOptions();
       }
 
       function populateStartTimeOptions() {
-        const select = $('book-time');
-        if (!select) return;
+        const timeEl = $('book-time');
+        if (!timeEl) return;
         const { todayIST, nowMinsIST } = getISTNowParts();
         const isToday = state.date === todayIST;
 
-        const options = [];
+        const availableIndices = [];
         for (let idx = 0; idx < TOTAL_SLOTS; idx++) {
-          const slotStartMin = slotIdxToMin(idx);
-          if (isToday && slotStartMin <= nowMinsIST) continue;
-          options.push({ idx, label: formatMin(slotStartMin) });
+          const slotMin = slotIdxToMin(idx);
+          if (isToday && slotMin <= nowMinsIST + 5) continue;
+          availableIndices.push(idx);
         }
 
-        if (options.length === 0) {
+        if (availableIndices.length === 0) {
+          // Today's slots are all over; roll to tomorrow automatically
+          const { minDate, maxDate } = getRollingWindow();
           const nextDay = addDaysISO(state.date, 1);
-          const { maxDate } = getRollingWindow();
-          if (nextDay <= maxDate) {
+          if (nextDay <= maxDate && nextDay >= minDate) {
             state.date = nextDay;
-            const dateInput = $('book-date');
-            if (dateInput) dateInput.value = nextDay;
-            populateStartTimeOptions();
-            return;
+            const dateEl = $('book-date');
+            if (dateEl) dateEl.value = nextDay;
+            for (let idx = 0; idx < TOTAL_SLOTS; idx++) availableIndices.push(idx);
           }
         }
 
-        select.innerHTML = options.map((o) => '<option value="' + o.idx + '">' + o.label + '</option>').join('');
-        const validMatch = options.find((o) => o.idx === state.startIdx);
-        state.startIdx = validMatch ? validMatch.idx : (options[0] ? options[0].idx : 0);
-        select.value = String(state.startIdx);
+        timeEl.innerHTML = availableIndices
+          .map((idx) => '<option value="' + idx + '">' + formatMin(slotIdxToMin(idx)) + '</option>')
+          .join('');
 
+        if (!availableIndices.includes(state.startIdx)) {
+          state.startIdx = availableIndices.includes(12) ? 12 : (availableIndices[0] ?? 0);
+        }
+        timeEl.value = String(state.startIdx);
         enforceClosingTimeLimit();
       }
 
       function enforceClosingTimeLimit() {
-        const maxAllowedBlocks = TOTAL_SLOTS - state.startIdx;
+        const maxBlocks = TOTAL_SLOTS - state.startIdx;
+        let activeValid = false;
+
         document.querySelectorAll('.dur-btn').forEach((btn) => {
-          const b = parseInt(btn.dataset.blocks, 10);
-          btn.disabled = state.startIdx + b > TOTAL_SLOTS;
-          btn.classList.toggle('active', b === state.durationBlocks && !btn.disabled);
+          const b = parseInt(btn.dataset.blocks, 10) || 1;
+          const disabled = b > maxBlocks;
+          btn.disabled = disabled;
+          if (b === state.durationBlocks && !disabled) {
+            activeValid = true;
+          }
         });
 
-        if (state.durationBlocks > maxAllowedBlocks) {
-          const validBlocks = ALLOWED_BLOCKS.filter((b) => b <= maxAllowedBlocks);
-          state.durationBlocks = validBlocks.length ? validBlocks[validBlocks.length - 1] : 1;
-          document.querySelectorAll('.dur-btn').forEach((btn) => {
-            const b = parseInt(btn.dataset.blocks, 10);
-            btn.classList.toggle('active', b === state.durationBlocks);
-          });
+        if (!activeValid) {
+          const valid = ALLOWED_BLOCKS.filter((b) => b <= maxBlocks);
+          state.durationBlocks = valid.length ? valid[valid.length - 1] : 1;
         }
+
+        document.querySelectorAll('.dur-btn').forEach((btn) => {
+          const b = parseInt(btn.dataset.blocks, 10) || 1;
+          btn.classList.toggle('active', b === state.durationBlocks);
+        });
       }
 
       // =========================================================================
-      // RENDER STATIONS, PLAYER MODES, SNACKS & SUMMARY
+      // TWO-LAYER ANTI-DOUBLE-BOOKING & 5-MIN PRIORITY UPI HOLD ENGINE
       // =========================================================================
-      function showConflictBanner(message) {
+      function showConflictBanner(msg) {
         const banner = $('slot-conflict-banner');
-        const text = $('slot-conflict-text');
-        if (!banner || !text) return;
-        text.textContent = message;
-        banner.classList.remove('hidden');
+        const txt = $('slot-conflict-text');
+        if (txt) txt.textContent = msg;
+        if (banner) banner.classList.remove('hidden');
       }
 
       function hideConflictBanner() {
@@ -3584,56 +3431,283 @@
         if (banner) banner.classList.add('hidden');
       }
 
+      function normalizeBookingRecord(id, raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const stationId = raw.stationId || (raw.stationNum ? 'S' + raw.stationNum : 'S1');
+        const stObj = STATIONS.find((s) => s.id === stationId) || STATIONS[0];
+        const startIdx = typeof raw.startIdx === 'number'
+          ? raw.startIdx
+          : (typeof raw.startMin === 'number' ? Math.max(0, Math.round((raw.startMin - OPEN_MIN) / 30)) : 0);
+        const durationBlocks = typeof raw.durationBlocks === 'number'
+          ? raw.durationBlocks
+          : (typeof raw.endMin === 'number' && typeof raw.startMin === 'number'
+              ? Math.max(1, Math.round((raw.endMin - raw.startMin) / 30))
+              : 2);
+        const startMin = typeof raw.startMin === 'number' ? raw.startMin : slotIdxToMin(startIdx);
+        const endMin = typeof raw.endMin === 'number' ? raw.endMin : slotIdxToMin(startIdx + durationBlocks);
+
+        return Object.assign({}, raw, {
+          id: raw.id || id,
+          date: raw.date || LAUNCH_DATE,
+          stationId,
+          stationName: raw.stationName || stObj.name,
+          startIdx,
+          durationBlocks,
+          startMin,
+          endMin,
+          slotLabel: raw.slotLabel || (formatMin(startMin) + ' – ' + formatMin(endMin) + ' (' + formatDurationLabel(durationBlocks) + ')'),
+          modeLabel: raw.modeLabel || getModeObj(raw.modeKey).label,
+          playerName: raw.playerName || 'Gamer',
+          phone: raw.phone || '',
+          status: raw.status || 'CONFIRMED',
+          counterPayable: raw.counterPayable ?? raw.grandTotal ?? 0,
+          grandTotal: raw.grandTotal ?? raw.counterPayable ?? 0,
+          advancePaid: raw.advancePaid ?? 0
+        });
+      }
+
+      function isStationBooked(dateStr, stationId, startIdx, durationBlocks, dayLocksObj, bookingsObj) {
+        const stationLocks = dayLocksObj && dayLocksObj[stationId] ? dayLocksObj[stationId] : null;
+        if (stationLocks) {
+          for (let i = 0; i < durationBlocks; i++) {
+            if (stationLocks[String(startIdx + i)]) return true;
+          }
+        }
+
+        if (bookingsObj && typeof bookingsObj === 'object') {
+          const reqStart = startIdx;
+          const reqEnd = startIdx + durationBlocks;
+          for (const [id, raw] of Object.entries(bookingsObj)) {
+            const b = normalizeBookingRecord(id, raw);
+            if (!b || b.status === 'CANCELLED') continue;
+            if (b.date !== dateStr || b.stationId !== stationId) continue;
+            const bStart = b.startIdx;
+            const bEnd = b.startIdx + b.durationBlocks;
+            if (reqStart < bEnd && bStart < reqEnd) return true;
+          }
+        }
+        return false;
+      }
+
+      function isStationHeldByOther(dateStr, stationId, startIdx, durationBlocks, dayHoldsObj) {
+        const stationHolds = dayHoldsObj && dayHoldsObj[stationId] ? dayHoldsObj[stationId] : null;
+        if (!stationHolds) return false;
+        const now = Date.now();
+        const myToken = state.activeHold ? state.activeHold.token : null;
+
+        for (let i = 0; i < durationBlocks; i++) {
+          const h = stationHolds[String(startIdx + i)];
+          if (!h || typeof h !== 'object') continue;
+          if (h.expiresAt && h.expiresAt <= now) continue;
+          if (myToken && h.token === myToken) continue;
+          return true;
+        }
+        return false;
+      }
+
+      async function atomicClaimSlotBlocks(dateStr, stationId, startIdx, durationBlocks, payload) {
+        const claimed = [];
+        for (let i = 0; i < durationBlocks; i++) {
+          const idx = startIdx + i;
+          const url = FB_URL + '/slotLocks/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + idx + '.json';
+          try {
+            const res = await fetch(url, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'If-Match': 'null_etag'
+              },
+              body: JSON.stringify(Object.assign({}, payload, { slotIdx: idx }))
+            });
+            if (res.status === 412 || !res.ok) {
+              await rollbackSlotBlocks(dateStr, stationId, claimed);
+              return { ok: false, status: res.status };
+            }
+            claimed.push(idx);
+          } catch (err) {
+            await rollbackSlotBlocks(dateStr, stationId, claimed);
+            return { ok: false, status: 0 };
+          }
+        }
+        return { ok: true, claimed };
+      }
+
+      async function rollbackSlotBlocks(dateStr, stationId, indices) {
+        if (!Array.isArray(indices) || indices.length === 0) return;
+        await Promise.all(indices.map((idx) => {
+          const url = FB_URL + '/slotLocks/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + idx + '.json';
+          return fetch(url, { method: 'DELETE' }).catch(() => {});
+        }));
+      }
+
+      async function rollbackHoldBlocks(dateStr, stationId, indices) {
+        if (!Array.isArray(indices) || indices.length === 0) return;
+        await Promise.all(indices.map((idx) => {
+          const url = FB_URL + '/slotHolds/' + encodeURIComponent(dateStr) + '/' + encodeURIComponent(stationId) + '/' + idx + '.json';
+          return fetch(url, { method: 'DELETE' }).catch(() => {});
+        }));
+      }
+
+      async function acquirePriorityUpiHold() {
+        await fetchLiveAvailability({ date: state.date, silent: true });
+
+        if (isStationBooked(state.date, state.stationId, state.startIdx, state.durationBlocks, state.dateSlotLocks, state.cloudBookings)) {
+          showConflictBanner(state.stationId + ' is already booked for this time. Please choose another station or time.');
+          playSfx('error');
+          return false;
+        }
+        if (isStationHeldByOther(state.date, state.stationId, state.startIdx, state.durationBlocks, state.dateSlotHolds)) {
+          showConflictBanner('Another player is currently completing UPI payment for ' + state.stationId + '. Do NOT pay — please pick another bay or retry in a few minutes.');
+          playSfx('error');
+          return false;
+        }
+
+        if (state.activeHold) {
+          await releaseActiveUpiHold(true);
+        }
+
+        const token = 'HOLD-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
+        const expiresAt = Date.now() + HOLD_DURATION_MS;
+        const claimed = [];
+
+        for (let i = 0; i < state.durationBlocks; i++) {
+          const idx = state.startIdx + i;
+          const url = FB_URL + '/slotHolds/' + encodeURIComponent(state.date) + '/' + encodeURIComponent(state.stationId) + '/' + idx + '.json';
+          try {
+            // Check if expired hold exists and clear it first
+            const existing = state.dateSlotHolds && state.dateSlotHolds[state.stationId] && state.dateSlotHolds[state.stationId][String(idx)];
+            if (existing && existing.expiresAt && existing.expiresAt <= Date.now()) {
+              await fetch(url, { method: 'DELETE' }).catch(() => {});
+            }
+
+            const res = await fetch(url, {
+              method: 'PUT',
+              headers: {
+                'Content-Type': 'application/json',
+                'If-Match': 'null_etag'
+              },
+              body: JSON.stringify({ token, stationId: state.stationId, slotIdx: idx, expiresAt })
+            });
+
+            if (res.status === 412 || !res.ok) {
+              await rollbackHoldBlocks(state.date, state.stationId, claimed);
+              await fetchLiveAvailability({ date: state.date, silent: true });
+              showConflictBanner('Someone else just locked Priority UPI checkout for ' + state.stationId + ' a split second ago! Do NOT pay — choose another station.');
+              playSfx('error');
+              return false;
+            }
+            claimed.push(idx);
+          } catch (err) {
+            await rollbackHoldBlocks(state.date, state.stationId, claimed);
+            showToast('Network error starting 5-min UPI hold. Please retry.', 'error');
+            return false;
+          }
+        }
+
+        state.activeHold = {
+          token,
+          date: state.date,
+          stationId: state.stationId,
+          startIdx: state.startIdx,
+          durationBlocks: state.durationBlocks,
+          claimedIndices: claimed,
+          expiresAt
+        };
+
+        startHoldCountdownTimer();
+        await fetchLiveAvailability({ date: state.date, silent: true });
+        return true;
+      }
+
+      function startHoldCountdownTimer() {
+        if (state.holdTimerInterval) clearInterval(state.holdTimerInterval);
+        const tick = async () => {
+          const timerEl = $('upi-hold-timer');
+          if (!state.activeHold) {
+            clearInterval(state.holdTimerInterval);
+            state.holdTimerInterval = null;
+            return;
+          }
+          const leftMs = state.activeHold.expiresAt - Date.now();
+          if (leftMs <= 0) {
+            clearInterval(state.holdTimerInterval);
+            state.holdTimerInterval = null;
+            await releaseActiveUpiHold(true);
+            state.holdType = 'STANDARD';
+            syncHoldTypeUI();
+            showToast('5-minute Priority UPI hold expired. Tap Priority UPI Lock again to re-hold.', 'warning');
+            return;
+          }
+          const secs = Math.ceil(leftMs / 1000);
+          const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+          const ss = String(secs % 60).padStart(2, '0');
+          if (timerEl) timerEl.textContent = mm + ':' + ss;
+        };
+        tick();
+        state.holdTimerInterval = setInterval(tick, 1000);
+      }
+
+      async function releaseActiveUpiHold(silent) {
+        if (state.holdTimerInterval) {
+          clearInterval(state.holdTimerInterval);
+          state.holdTimerInterval = null;
+        }
+        const h = state.activeHold;
+        state.activeHold = null;
+        if (h) {
+          await rollbackHoldBlocks(h.date, h.stationId, h.claimedIndices);
+          await fetchLiveAvailability({ date: state.date, silent: true });
+          if (!silent) showToast('5-minute UPI checkout hold released.', 'info');
+        }
+      }
+
+      // =========================================================================
+      // STATION, MODE, SNACK & SUMMARY RENDERERS
+      // =========================================================================
       function renderStations() {
         const grid = $('stations-grid');
         if (!grid) return;
 
+        let selectedUnavailable = false;
         const statuses = STATIONS.map((st) => {
           const booked = isStationBooked(state.date, st.id, state.startIdx, state.durationBlocks, state.dateSlotLocks, state.cloudBookings);
           const held = !booked && isStationHeldByOther(state.date, st.id, state.startIdx, state.durationBlocks, state.dateSlotHolds);
-          return Object.assign({}, st, { booked, held, unavailable: booked || held });
+          if (st.id === state.stationId && (booked || held)) selectedUnavailable = true;
+          return { st, booked, held };
         });
 
-        const current = statuses.find((s) => s.id === state.stationId);
-        if (!current || current.unavailable) {
-          const firstFree = statuses.find((s) => !s.unavailable);
-          if (firstFree) state.stationId = firstFree.id;
+        if (selectedUnavailable) {
+          const firstFree = statuses.find((x) => !x.booked && !x.held);
+          if (firstFree) state.stationId = firstFree.st.id;
         }
 
-        grid.innerHTML = statuses.map((st) => {
-          const isSelected = !st.unavailable && st.id === state.stationId;
-          let cls = 'station-btn';
-          let badgeHtml = '<span class="badge badge-green">AVAILABLE</span>';
-          let metaText = '43" 4K QLED • Up to 4 DualSense';
-
-          if (st.booked) {
-            cls += ' booked';
-            badgeHtml = '<span class="badge badge-red">BOOKED</span>';
-            metaText = 'Occupied during selected time window';
-          } else if (st.held) {
-            cls += ' held';
-            badgeHtml = '<span class="badge badge-amber">HELD (PAYING...)</span>';
-            metaText = 'Another player is completing Priority UPI payment';
-          } else if (isSelected) {
-            cls += ' selected';
-          }
+        grid.innerHTML = statuses.map(({ st, booked, held }) => {
+          const isSelected = !booked && !held && state.stationId === st.id;
+          const cls = booked ? 'booked' : (held ? 'held' : (isSelected ? 'selected' : ''));
+          const badge = booked
+            ? '<span class="badge badge-red-soft">BOOKED</span>'
+            : (held
+                ? '<span class="badge badge-amber">HELD (PAYING...)</span>'
+                : (isSelected
+                    ? '<span class="badge badge-red">SELECTED</span>'
+                    : '<span class="badge badge-green">AVAILABLE</span>'));
 
           return (
-            '<button type="button" class="' + cls + '" data-station="' + st.id + '"' + (st.unavailable ? ' disabled' : '') + '>' +
+            '<button type="button" class="station-btn ' + cls + '" data-station="' + st.id + '" ' + (booked || held ? 'disabled' : '') + '>' +
               '<div class="station-top">' +
-                '<span class="station-name">' + st.name + '</span>' +
-                badgeHtml +
+                '<span class="station-name">' + escapeHtml(st.name) + '</span>' +
+                badge +
               '</div>' +
-              '<div class="station-meta">' + metaText + '</div>' +
+              '<div class="station-meta">43&quot; 4K QLED &bull; Up to 4 DualSense &bull; Plush Bean Bags</div>' +
             '</button>'
           );
         }).join('');
 
         grid.querySelectorAll('.station-btn:not(:disabled)').forEach((btn) => {
-          btn.addEventListener('click', () => {
+          btn.addEventListener('click', async () => {
             playSfx('click');
-            if (state.activeHold && state.activeHold.stationId !== btn.dataset.station) {
-              releaseActiveUpiHold(true);
+            if (state.activeHold && btn.dataset.station !== state.stationId) {
+              await releaseActiveUpiHold(true);
               state.holdType = 'STANDARD';
               syncHoldTypeUI();
             }
@@ -3650,15 +3724,17 @@
         if (!grid) return;
 
         grid.innerHTML = MODES.map((m) => {
-          const active = m.key === state.modeKey;
-          const totalForDur = calcSessionPrice(m, state.durationBlocks);
+          const active = state.modeKey === m.key;
+          const price = calcSessionPrice(m, state.durationBlocks);
           return (
-            '<button type="button" class="mode-btn' + (active ? ' active' : '') + '" data-mode="' + m.key + '">' +
+            '<button type="button" class="mode-btn ' + (active ? 'active' : '') + '" data-mode="' + m.key + '">' +
               '<div class="station-top">' +
-                '<span class="font-display" style="font-size:0.86rem;font-weight:800;">' + m.label + '</span>' +
-                '<span class="font-display text-emerald" style="font-size:0.9rem;font-weight:800;">₹' + totalForDur + '</span>' +
+                '<strong class="font-display" style="font-size:0.86rem;">' + escapeHtml(m.label) + '</strong>' +
+                '<span class="font-display text-emerald" style="font-size:0.9rem;font-weight:800;">₹' + price + '</span>' +
               '</div>' +
-              '<div class="station-meta">₹' + m.r30 + ' / 30m &bull; ₹' + m.r60 + ' / hr</div>' +
+              '<div class="text-muted" style="font-size:0.74rem;margin-top:4px;">' +
+                m.players + ' DualSense Controller' + (m.players > 1 ? 's' : '') + ' &bull; ₹' + m.r30 + '/30m' +
+              '</div>' +
             '</button>'
           );
         }).join('');
@@ -3666,317 +3742,365 @@
         grid.querySelectorAll('.mode-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             playSfx('click');
-            state.modeKey = btn.dataset.mode;
+            state.modeKey = btn.dataset.mode || 'solo';
             renderModes();
             updateSummary();
           });
         });
       }
 
-      function getAvailableMenuItems() {
-        return state.menuItems.filter((it) => it && it.name);
-      }
-
       function renderSnacksSection() {
-        const section = $('snacks-section-block');
+        const block = $('snacks-section-block');
         const grid = $('snacks-grid');
-        if (!section || !grid) return;
+        if (!block || !grid) return;
 
-        if (!state.snacksEnabled) {
-          section.classList.add('hidden');
-          state.snackQty = {};
+        if (!state.snacksEnabled || state.menuItems.length === 0) {
+          block.classList.add('hidden');
           return;
         }
-        section.classList.remove('hidden');
+        block.classList.remove('hidden');
 
-        const items = getAvailableMenuItems();
-        grid.innerHTML = items.map((item) => {
+        grid.innerHTML = state.menuItems.map((item) => {
           const tracked = item.stockQty !== null && item.stockQty !== undefined;
-          const remaining = tracked ? Math.max(0, parseInt(item.stockQty, 10)) : MAX_SNACK_QTY;
-          const soldOut = !item.inStock || (tracked && remaining <= 0);
-          const maxAllowed = soldOut ? 0 : Math.min(MAX_SNACK_QTY, remaining);
-
+          const maxAvail = tracked ? Math.min(MAX_SNACK_QTY, Math.max(0, Number(item.stockQty))) : MAX_SNACK_QTY;
+          const soldOut = !item.inStock || (tracked && maxAvail <= 0);
           let qty = state.snackQty[item.id] || 0;
-          if (qty > maxAllowed) {
-            qty = maxAllowed;
+          if (soldOut) {
+            qty = 0;
+            state.snackQty[item.id] = 0;
+          } else if (qty > maxAvail) {
+            qty = maxAvail;
             state.snackQty[item.id] = qty;
           }
 
-          let stockBadge = '<span class="badge badge-green" style="font-size:0.65rem;padding:2px 6px;">IN STOCK</span>';
-          if (soldOut) {
-            stockBadge = '<span class="badge badge-red-soft" style="font-size:0.65rem;padding:2px 6px;">SOLD OUT</span>';
-          } else if (tracked && remaining <= 5) {
-            stockBadge = '<span class="badge badge-amber" style="font-size:0.65rem;padding:2px 6px;">⚡ ONLY ' + remaining + ' LEFT</span>';
-          }
+          const lowBadge = !soldOut && tracked && maxAvail <= 5
+            ? '<span class="badge badge-amber" style="margin-top:4px;">⚡ Only ' + maxAvail + ' left</span>'
+            : '';
 
           return (
-            '<div class="snack-card' + (soldOut ? ' sold-out' : (qty > 0 ? ' has-qty' : '')) + '">' +
+            '<div class="snack-card ' + (soldOut ? 'sold-out' : (qty > 0 ? 'has-qty' : '')) + '">' +
               '<div class="snack-left">' +
                 '<div class="snack-emoji">' + escapeHtml(item.emoji || '🍋') + '</div>' +
                 '<div style="min-width:0;">' +
                   '<div style="font-weight:600;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(item.name) + '</div>' +
-                  '<div style="display:flex;align-items:center;gap:6px;margin-top:3px;">' +
-                    '<span class="font-mono text-emerald" style="font-size:0.78rem;font-weight:700;">₹' + item.price + '</span>' +
-                    stockBadge +
-                  '</div>' +
+                  '<div class="font-mono text-emerald" style="font-size:0.78rem;font-weight:700;">₹' + item.price + '</div>' +
+                  (soldOut ? '<span class="badge badge-red-soft" style="margin-top:4px;">SOLD OUT</span>' : lowBadge) +
                 '</div>' +
               '</div>' +
               '<div class="snack-stepper">' +
-                '<button type="button" class="qty-btn snack-minus" data-id="' + escapeHtml(item.id) + '"' + (soldOut || qty <= 0 ? ' disabled' : '') + '>−</button>' +
+                '<button type="button" class="qty-btn snack-dec" data-id="' + escapeHtml(item.id) + '" ' + (soldOut || qty <= 0 ? 'disabled' : '') + '>−</button>' +
                 '<span class="qty-val">' + qty + '</span>' +
-                '<button type="button" class="qty-btn plus snack-plus" data-id="' + escapeHtml(item.id) + '"' + (soldOut || qty >= maxAllowed ? ' disabled' : '') + '>+</button>' +
+                '<button type="button" class="qty-btn plus snack-inc" data-id="' + escapeHtml(item.id) + '" ' + (soldOut || qty >= maxAvail ? 'disabled' : '') + '>+</button>' +
               '</div>' +
             '</div>'
           );
         }).join('');
 
-        grid.querySelectorAll('.snack-minus').forEach((btn) => {
+        grid.querySelectorAll('.snack-dec').forEach((btn) => {
           btn.addEventListener('click', () => {
+            playSfx('click');
             const id = btn.dataset.id;
-            const cur = state.snackQty[id] || 0;
-            if (cur > 0) {
-              playSfx('click');
-              state.snackQty[id] = cur - 1;
-              renderSnacksSection();
-              updateSummary();
-            }
+            state.snackQty[id] = Math.max(0, (state.snackQty[id] || 0) - 1);
+            renderSnacksSection();
+            updateSummary();
           });
         });
 
-        grid.querySelectorAll('.snack-plus').forEach((btn) => {
+        grid.querySelectorAll('.snack-inc').forEach((btn) => {
           btn.addEventListener('click', () => {
+            playSfx('click');
             const id = btn.dataset.id;
-            const item = state.menuItems.find((it) => it.id === id);
+            const item = state.menuItems.find((x) => x.id === id);
             if (!item || !item.inStock) return;
             const tracked = item.stockQty !== null && item.stockQty !== undefined;
-            const maxAllowed = tracked ? Math.min(MAX_SNACK_QTY, Math.max(0, parseInt(item.stockQty, 10))) : MAX_SNACK_QTY;
-            const cur = state.snackQty[id] || 0;
-            if (cur < maxAllowed) {
-              playSfx('click');
-              state.snackQty[id] = cur + 1;
-              renderSnacksSection();
-              updateSummary();
-            }
+            const maxAvail = tracked ? Math.min(MAX_SNACK_QTY, Math.max(0, Number(item.stockQty))) : MAX_SNACK_QTY;
+            state.snackQty[id] = Math.min(maxAvail, (state.snackQty[id] || 0) + 1);
+            renderSnacksSection();
+            updateSummary();
           });
         });
-      }
-
-      function calculateTotals() {
-        const mode = getModeObj(state.modeKey);
-        const ps5Cost = calcSessionPrice(mode, state.durationBlocks);
-
-        let snacksCost = 0;
-        const selectedSnacks = [];
-        if (state.snacksEnabled) {
-          state.menuItems.forEach((item) => {
-            const qty = state.snackQty[item.id] || 0;
-            if (qty > 0 && item.inStock) {
-              const lineTotal = qty * item.price;
-              snacksCost += lineTotal;
-              selectedSnacks.push({
-                id: item.id,
-                name: item.name,
-                emoji: item.emoji || '🍋',
-                price: item.price,
-                qty,
-                lineTotal
-              });
-            }
-          });
-        }
-
-        const grandTotal = ps5Cost + snacksCost;
-        const advancePaid = state.holdType === 'PRIORITY' ? mode.players * ADVANCE_PER_PLAYER : 0;
-        const counterPayable = Math.max(0, grandTotal - advancePaid);
-
-        return { mode, ps5Cost, snacksCost, selectedSnacks, grandTotal, advancePaid, counterPayable };
-      }
-
-      function updateSummary() {
-        const stObj = STATIONS.find((s) => s.id === state.stationId) || STATIONS[0];
-        const startMin = slotIdxToMin(state.startIdx);
-        const endMin = slotIdxToMin(state.startIdx + state.durationBlocks);
-        const slotRange = formatMin(startMin) + ' – ' + formatMin(endMin) + ' (' + formatDurationLabel(state.durationBlocks) + ')';
-        const totals = calculateTotals();
-
-        if ($('sum-station')) $('sum-station').textContent = stObj.name;
-        if ($('sum-datetime')) $('sum-datetime').textContent = formatDateHuman(state.date) + ' • ' + slotRange;
-        if ($('sum-mode')) $('sum-mode').textContent = totals.mode.label + ' (' + totals.mode.players + ' Controller' + (totals.mode.players > 1 ? 's' : '') + ')';
-        if ($('sum-hold')) {
-          $('sum-hold').textContent = state.holdType === 'PRIORITY'
-            ? 'Priority UPI Lock (₹' + totals.advancePaid + ' Advance)'
-            : 'Standard Hold (₹0 Advance)';
-        }
-
-        const snacksRow = $('sum-snacks-row');
-        const snacksList = $('sum-snacks-list');
-        if (snacksRow && snacksList) {
-          if (totals.selectedSnacks.length > 0) {
-            snacksRow.classList.remove('hidden');
-            snacksList.textContent = totals.selectedSnacks.map((s) => s.qty + 'x ' + s.name).join(', ');
-          } else {
-            snacksRow.classList.add('hidden');
-          }
-        }
-
-        if ($('sum-ps5-cost')) $('sum-ps5-cost').textContent = '₹' + totals.ps5Cost;
-        if ($('sum-snacks-cost')) $('sum-snacks-cost').textContent = '₹' + totals.snacksCost;
-        if ($('sum-advance')) $('sum-advance').textContent = '₹' + totals.advancePaid;
-        if ($('sum-counter')) $('sum-counter').textContent = '₹' + totals.counterPayable;
-        if ($('sum-total')) $('sum-total').textContent = '₹' + totals.grandTotal;
-
-        // Update UPI QR & Deep Link
-        const upiAmt = Math.max(20, totals.advancePaid || 20);
-        const upiUrl = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) +
-          '&pn=' + encodeURIComponent('RESPAWNX PS5 Gaming Cafe') +
-          '&am=' + upiAmt +
-          '&cu=INR&tn=' + encodeURIComponent('PS5 Slot Advance ' + stObj.id);
-        if ($('upi-amount-label')) $('upi-amount-label').textContent = '₹' + upiAmt;
-        if ($('upi-deep-link')) $('upi-deep-link').href = upiUrl;
-        const qrImg = $('upi-qr-img');
-        if (qrImg) {
-          const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(upiUrl);
-          if (qrImg.dataset.lastSrc !== qrSrc) {
-            qrImg.dataset.lastSrc = qrSrc;
-            qrImg.src = qrSrc;
-          }
-        }
-
-        renderModes();
       }
 
       function syncHoldTypeUI() {
         const stdBtn = $('hold-standard-btn');
         const priBtn = $('hold-priority-btn');
         const upiPanel = $('upi-panel');
-        if (stdBtn) stdBtn.classList.toggle('active', state.holdType === 'STANDARD');
-        if (priBtn) priBtn.classList.toggle('active', state.holdType === 'PRIORITY');
-        if (upiPanel) upiPanel.classList.toggle('hidden', state.holdType !== 'PRIORITY');
+        const isPri = state.holdType === 'PRIORITY' && Boolean(state.activeHold);
+
+        if (stdBtn) stdBtn.classList.toggle('active', !isPri);
+        if (priBtn) priBtn.classList.toggle('active', isPri);
+        if (upiPanel) upiPanel.classList.toggle('hidden', !isPri);
         updateSummary();
       }
 
+      function getSelectedSnacksSummary() {
+        if (!state.snacksEnabled) return { items: [], total: 0 };
+        const items = [];
+        let total = 0;
+        state.menuItems.forEach((item) => {
+          const qty = state.snackQty[item.id] || 0;
+          if (qty > 0 && item.inStock) {
+            const lineTotal = qty * item.price;
+            items.push({ id: item.id, name: item.name, price: item.price, qty, lineTotal });
+            total += lineTotal;
+          }
+        });
+        return { items, total };
+      }
+
+      function updateSummary() {
+        const stObj = STATIONS.find((s) => s.id === state.stationId) || STATIONS[0];
+        const modeObj = getModeObj(state.modeKey);
+        const startMin = slotIdxToMin(state.startIdx);
+        const endMin = slotIdxToMin(state.startIdx + state.durationBlocks);
+        const slotLabel = formatMin(startMin) + ' – ' + formatMin(endMin) + ' (' + formatDurationLabel(state.durationBlocks) + ')';
+
+        const ps5Cost = calcSessionPrice(modeObj, state.durationBlocks);
+        const snacks = getSelectedSnacksSummary();
+        const isPri = state.holdType === 'PRIORITY' && Boolean(state.activeHold);
+        const advancePaid = isPri ? modeObj.players * ADVANCE_PER_PLAYER : 0;
+        const grandTotal = ps5Cost + snacks.total;
+        const counterPayable = Math.max(0, grandTotal - advancePaid);
+
+        if ($('sum-station')) $('sum-station').textContent = stObj.name;
+        if ($('sum-datetime')) $('sum-datetime').textContent = formatDateHuman(state.date) + ' • ' + slotLabel;
+        if ($('sum-mode')) $('sum-mode').textContent = modeObj.label + ' (' + modeObj.players + ' Controller' + (modeObj.players > 1 ? 's' : '') + ')';
+        if ($('sum-hold')) $('sum-hold').textContent = isPri ? 'Priority UPI Lock (₹' + advancePaid + ' Adv)' : 'Standard Hold (₹0 Advance)';
+
+        const snacksRow = $('sum-snacks-row');
+        const snacksList = $('sum-snacks-list');
+        if (snacksRow && snacksList) {
+          if (snacks.items.length > 0) {
+            snacksRow.classList.remove('hidden');
+            snacksList.textContent = snacks.items.map((s) => s.qty + 'x ' + s.name).join(', ');
+          } else {
+            snacksRow.classList.add('hidden');
+          }
+        }
+
+        if ($('sum-ps5-cost')) $('sum-ps5-cost').textContent = '₹' + ps5Cost;
+        if ($('sum-snacks-cost')) $('sum-snacks-cost').textContent = '₹' + snacks.total;
+        if ($('sum-advance')) $('sum-advance').textContent = '₹' + advancePaid;
+        if ($('sum-counter')) $('sum-counter').textContent = '₹' + counterPayable;
+        if ($('sum-total')) $('sum-total').textContent = '₹' + grandTotal;
+
+        // Refresh UPI QR & deep link for Priority mode
+        const upiAmt = modeObj.players * ADVANCE_PER_PLAYER;
+        if ($('upi-amount-label')) $('upi-amount-label').textContent = '₹' + upiAmt;
+        const upiUri = 'upi://pay?pa=' + encodeURIComponent(UPI_ID) +
+          '&pn=' + encodeURIComponent('RESPAWNX PS5 Cafe') +
+          '&am=' + upiAmt +
+          '&cu=INR' +
+          '&tn=' + encodeURIComponent('RESPAWNX ' + stObj.id + ' Priority Lock');
+        if ($('upi-deep-link')) $('upi-deep-link').href = upiUri;
+        if ($('upi-qr-img')) {
+          $('upi-qr-img').src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=' + encodeURIComponent(upiUri);
+        }
+
+        renderModes();
+      }
+
       // =========================================================================
-      // SUBMIT & LOCK BOOKING (LAYER 1 CHECK + LAYER 2 ATOMIC CLAIM + DEDUCT STOCK)
+      // FIREBASE LIVE SYNC & SETTINGS PERSISTENCE
+      // =========================================================================
+      async function fetchLiveAvailability(opts) {
+        const targetDate = (opts && opts.date) || state.date;
+        const { todayIST } = getISTNowParts();
+        const badge = $('cloud-sync-badge');
+
+        try {
+          const requests = [
+            fetch(FB_URL + '/slotLocks/' + encodeURIComponent(targetDate) + '.json'),
+            fetch(FB_URL + '/slotHolds/' + encodeURIComponent(targetDate) + '.json'),
+            fetch(FB_URL + '/bookings.json'),
+            fetch(FB_URL + '/settings.json')
+          ];
+          if (targetDate !== todayIST) {
+            requests.push(fetch(FB_URL + '/slotLocks/' + encodeURIComponent(todayIST) + '.json'));
+          }
+
+          const results = await Promise.all(requests);
+          const locksJson = results[0].ok ? (await results[0].json()) || {} : {};
+          const holdsJson = results[1].ok ? (await results[1].json()) || {} : {};
+          const bookingsJson = results[2].ok ? (await results[2].json()) || {} : {};
+          const settingsJson = results[3].ok ? (await results[3].json()) : null;
+          const todayLocksJson = targetDate !== todayIST && results[4] && results[4].ok
+            ? (await results[4].json()) || {}
+            : locksJson;
+
+          if (targetDate === state.date) {
+            state.dateSlotLocks = locksJson;
+            state.dateSlotHolds = holdsJson;
+          }
+          state.todaySlotLocks = todayLocksJson;
+          state.cloudBookings = bookingsJson;
+
+          if (settingsJson && typeof settingsJson === 'object') {
+            if (typeof settingsJson.snacksEnabled === 'boolean') {
+              state.snacksEnabled = settingsJson.snacksEnabled;
+            }
+            if (Array.isArray(settingsJson.menuItems) && settingsJson.menuItems.length > 0) {
+              state.menuItems = settingsJson.menuItems.map((item) => ({
+                id: item.id,
+                name: item.name,
+                emoji: item.emoji || '🍋',
+                category: item.category || 'SNACK',
+                price: Number(item.price) || 20,
+                inStock: item.inStock !== false,
+                stockQty: item.stockQty === null || item.stockQty === undefined ? null : Number(item.stockQty)
+              }));
+            }
+          }
+
+          if (badge) {
+            badge.className = 'badge badge-green';
+            badge.textContent = '● LIVE FIREBASE SYNC';
+          }
+
+          renderStations();
+          renderSnacksSection();
+          updateSummary();
+          updateLiveLoungePulse();
+          updateMyBookingsTriggers();
+          if (state.mySheetOpen) renderMyBookingsList();
+          if (state.adminUnlocked) {
+            renderAdminMenuManager();
+            renderAdminBookings();
+          }
+        } catch (err) {
+          if (badge) {
+            badge.className = 'badge badge-amber';
+            badge.textContent = '● RECONNECTING...';
+          }
+          if (!opts || !opts.silent) {
+            showToast('Could not reach Firebase right now. Retrying automatically.', 'warning');
+          }
+        }
+      }
+
+      async function saveSettingsToFirebase() {
+        try {
+          await fetch(FB_URL + '/settings.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              snacksEnabled: state.snacksEnabled,
+              menuItems: state.menuItems,
+              updatedAt: Date.now()
+            })
+          });
+        } catch (err) {
+          showToast('Failed to sync menu settings to Firebase.', 'error');
+        }
+      }
+
+      // =========================================================================
+      // BOOKING SUBMISSION (LAYER 1 + LAYER 2 ATOMIC LOCK + TELEGRAM LINK)
       // =========================================================================
       async function confirmBooking(e) {
         e.preventDefault();
         hideConflictBanner();
 
-        const nameInput = $('player-name');
-        const phoneInput = $('player-phone');
-        const gameInput = $('player-game');
-        const utrInput = $('upi-utr');
-        const btn = $('confirm-booking-btn');
-
-        const rawPhone = (phoneInput ? phoneInput.value : '').replace(/\D/g, '').slice(-10);
-        if (rawPhone.length !== 10) {
+        const phoneRaw = ($('player-phone').value || '').replace(/\D/g, '');
+        if (phoneRaw.length !== 10) {
           playSfx('error');
           showToast('Please enter a valid 10-digit WhatsApp number.', 'error');
-          if (phoneInput) phoneInput.focus();
+          $('player-phone').focus();
           return;
         }
 
-        const playerName = ((nameInput ? nameInput.value : '').trim()) || ('Gamer • ' + rawPhone.slice(-4));
-        const gamePref = ((gameInput ? gameInput.value : '').trim()) || 'Any PS5 Title';
-        const utr = (utrInput ? utrInput.value : '').trim();
-
-        if (state.holdType === 'PRIORITY') {
+        const isPri = state.holdType === 'PRIORITY';
+        let utrVal = '';
+        if (isPri) {
           if (!state.activeHold || state.activeHold.expiresAt <= Date.now()) {
             playSfx('error');
-            showToast('Your 5-minute Priority UPI hold expired. Re-locking station...', 'warning');
-            const ok = await acquirePriorityUpiHold();
-            if (!ok) return;
+            showConflictBanner('Your 5-minute Priority UPI hold expired. Tap Priority UPI Lock again before submitting.');
+            state.holdType = 'STANDARD';
+            syncHoldTypeUI();
+            return;
           }
-          if (!/^\d{12,16}$/.test(utr)) {
+          utrVal = ($('upi-utr').value || '').replace(/\D/g, '');
+          if (utrVal.length < 12) {
             playSfx('error');
-            showToast('Please enter the 12-digit UPI UTR transaction number after payment.', 'error');
-            if (utrInput) utrInput.focus();
+            showToast('Enter the 12-digit UPI UTR / Transaction number.', 'error');
+            $('upi-utr').focus();
             return;
           }
         }
 
+        const btn = $('confirm-booking-btn');
         if (btn) {
           btn.disabled = true;
-          btn.textContent = 'LOCKING STATION IN FIREBASE...';
+          btn.textContent = 'VERIFYING & ATOMICALLY LOCKING...';
         }
 
         try {
-          // Layer 1: Fresh live check before claiming
+          // Layer 1: Live refresh right before claiming
           await fetchLiveAvailability({ date: state.date, silent: true });
 
           if (isStationBooked(state.date, state.stationId, state.startIdx, state.durationBlocks, state.dateSlotLocks, state.cloudBookings)) {
             playSfx('error');
-            showConflictBanner(state.stationId + ' was just booked by another player! Please pick a green AVAILABLE station.');
-            renderStations();
+            showConflictBanner('Sorry! ' + state.stationId + ' was just booked for this time slot. Please choose another available station or time.');
             return;
           }
 
-          if (isStationHeldByOther(state.date, state.stationId, state.startIdx, state.durationBlocks, state.dateSlotHolds)) {
+          if (!isPri && isStationHeldByOther(state.date, state.stationId, state.startIdx, state.durationBlocks, state.dateSlotHolds)) {
             playSfx('error');
-            showConflictBanner(state.stationId + ' is currently held for Priority UPI checkout by another player. Pick another station.');
-            renderStations();
+            showConflictBanner(state.stationId + ' is currently held by another player completing Priority UPI payment. Please choose another station.');
             return;
           }
 
-          // Validate live snack stock before claiming
-          const totals = calculateTotals();
-          for (let i = 0; i < totals.selectedSnacks.length; i++) {
-            const sel = totals.selectedSnacks[i];
-            const liveItem = state.menuItems.find((it) => it.id === sel.id);
-            if (!liveItem || !liveItem.inStock) {
+          // Check tracked snack inventory before claiming
+          const snacks = getSelectedSnacksSummary();
+          for (const s of snacks.items) {
+            const liveItem = state.menuItems.find((m) => m.id === s.id);
+            if (!liveItem || !liveItem.inStock || (liveItem.stockQty !== null && Number(liveItem.stockQty) < s.qty)) {
               playSfx('error');
-              showToast(sel.name + ' just went Sold Out! Please adjust your add-ons.', 'error');
-              renderSnacksSection();
-              updateSummary();
-              return;
-            }
-            if (liveItem.stockQty !== null && liveItem.stockQty !== undefined && Number(liveItem.stockQty) < sel.qty) {
-              playSfx('error');
-              showToast('Only ' + liveItem.stockQty + ' ' + sel.name + ' left in stock!', 'error');
+              showToast(s.name + ' stock just changed! Please adjust your add-on quantity.', 'warning');
               renderSnacksSection();
               updateSummary();
               return;
             }
           }
 
-          // Generate Pass ID & Layer 2 Server-Side Atomic Claim (If-Match: 'null_etag')
           const passId = 'RX-' + Math.floor(1000 + Math.random() * 9000);
           const stObj = STATIONS.find((s) => s.id === state.stationId) || STATIONS[0];
+          const modeObj = getModeObj(state.modeKey);
+          const playerName = ($('player-name').value || '').trim() || ('Gamer • ' + phoneRaw.slice(-4));
+          const gamePref = ($('player-game').value || '').trim() || 'Any PS5 Title';
           const startMin = slotIdxToMin(state.startIdx);
           const endMin = slotIdxToMin(state.startIdx + state.durationBlocks);
           const slotLabel = formatMin(startMin) + ' – ' + formatMin(endMin) + ' (' + formatDurationLabel(state.durationBlocks) + ')';
+          const ps5Cost = calcSessionPrice(modeObj, state.durationBlocks);
+          const advancePaid = isPri ? modeObj.players * ADVANCE_PER_PLAYER : 0;
+          const grandTotal = ps5Cost + snacks.total;
+          const counterPayable = Math.max(0, grandTotal - advancePaid);
 
-          const claimRes = await atomicClaimSlotBlocks(
-            state.date,
-            state.stationId,
-            state.startIdx,
-            state.durationBlocks,
-            {
-              bookingId: passId,
-              stationId: state.stationId,
-              playerName,
-              phone: rawPhone,
-              createdAt: Date.now()
-            }
-          );
+          // Layer 2: Server-Side Atomic Claim (If-Match: 'null_etag') with 412 Rollback
+          const claim = await atomicClaimSlotBlocks(state.date, state.stationId, state.startIdx, state.durationBlocks, {
+            bookingId: passId,
+            stationId: state.stationId,
+            playerName,
+            phone: phoneRaw,
+            createdAt: Date.now()
+          });
 
-          if (!claimRes.ok) {
+          if (!claim.ok) {
             playSfx('error');
-            showConflictBanner('Split-second conflict! Another player locked ' + stObj.name + ' at the exact same millisecond. Please select another free station.');
             await fetchLiveAvailability({ date: state.date, silent: true });
+            showConflictBanner('Split-second conflict! Another player locked ' + stObj.name + ' at the exact same moment. Live availability has been refreshed — please pick another station.');
             return;
           }
 
-          // Release temporary slotHolds now that permanent slotLocks are secured
+          // Release temporary 5-min UPI hold now that permanent slotLock succeeded
           if (state.activeHold) {
             await releaseActiveUpiHold(true);
           }
 
-          // Save Full Booking Record to /bookings/{passId}.json
-          const bookingRecord = {
+          const record = {
             id: passId,
             date: state.date,
-            stationId: state.stationId,
+            stationId: stObj.id,
             stationNum: stObj.num,
             stationName: stObj.name,
             startIdx: state.startIdx,
@@ -3984,20 +4108,20 @@
             startMin,
             endMin,
             slotLabel,
-            modeKey: totals.mode.key,
-            modeLabel: totals.mode.label,
-            players: totals.mode.players,
+            modeKey: modeObj.key,
+            modeLabel: modeObj.label,
+            players: modeObj.players,
             playerName,
-            phone: rawPhone,
+            phone: phoneRaw,
             gamePref,
-            holdType: state.holdType,
-            utr: state.holdType === 'PRIORITY' ? utr : '',
-            snacks: totals.selectedSnacks,
-            ps5Cost: totals.ps5Cost,
-            snacksCost: totals.snacksCost,
-            advancePaid: totals.advancePaid,
-            counterPayable: totals.counterPayable,
-            grandTotal: totals.grandTotal,
+            holdType: isPri ? 'PRIORITY' : 'STANDARD',
+            utr: utrVal,
+            snacks: snacks.items,
+            ps5Cost,
+            snacksCost: snacks.total,
+            advancePaid,
+            counterPayable,
+            grandTotal,
             status: 'CONFIRMED',
             createdAt: Date.now()
           };
@@ -4005,74 +4129,277 @@
           await fetch(FB_URL + '/bookings/' + encodeURIComponent(passId) + '.json', {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(bookingRecord)
+            body: JSON.stringify(record)
           });
 
-          // Auto-Deduct Tracked Snack Inventory in Firebase
-          if (totals.selectedSnacks.length > 0) {
-            let inventoryChanged = false;
-            totals.selectedSnacks.forEach((sel) => {
-              const idx = state.menuItems.findIndex((it) => it.id === sel.id);
-              if (idx !== -1) {
-                const it = state.menuItems[idx];
-                if (it.stockQty !== null && it.stockQty !== undefined) {
-                  const nextQty = Math.max(0, Number(it.stockQty) - sel.qty);
-                  it.stockQty = nextQty;
-                  if (nextQty === 0) it.inStock = false;
-                  inventoryChanged = true;
-                }
+          // Auto-deduct tracked snack inventory
+          if (snacks.items.length > 0) {
+            let changedStock = false;
+            snacks.items.forEach((s) => {
+              const liveItem = state.menuItems.find((m) => m.id === s.id);
+              if (liveItem && liveItem.stockQty !== null && liveItem.stockQty !== undefined) {
+                liveItem.stockQty = Math.max(0, Number(liveItem.stockQty) - s.qty);
+                if (liveItem.stockQty === 0) liveItem.inStock = false;
+                changedStock = true;
               }
             });
-            if (inventoryChanged) {
-              await saveSettingsToFirebase();
-            }
+            if (changedStock) await saveSettingsToFirebase();
           }
 
-          // Send Telegram Alert with 1-Tap Clickable Customer WhatsApp Link
-          const snacksSummary = totals.selectedSnacks.length
-            ? totals.selectedSnacks.map((s) => s.qty + 'x ' + s.name).join(', ')
+          // Send instant Telegram alert with 1-tap Customer WhatsApp link
+          const snacksStr = snacks.items.length
+            ? snacks.items.map((s) => s.qty + 'x ' + s.name).join(', ')
             : 'None';
           const waPrefill = 'Hi ' + playerName + '! Your RESPAWNX PS5 booking (' + passId + ') for ' + stObj.name + ' on ' + formatDateHuman(state.date) + ' (' + slotLabel + ') is confirmed. See you at Marian Paradise, Bikarnakatte!';
-          const waChatUrl = 'https://wa.me/91' + rawPhone + '?text=' + encodeURIComponent(waPrefill);
-
-          const tgLines = [
+          const waUrl = 'https://wa.me/91' + phoneRaw + '?text=' + encodeURIComponent(waPrefill);
+          const tgMsg = [
             '🎮 *NEW RESPAWNX PS5 BOOKING!*',
-            '🆔 Pass ID: `' + passId + '`',
-            '🖥️ Station: *' + stObj.name + ' (' + stObj.id + ')*',
+            '🆔 Pass ID: ' + passId,
+            '📺 Station: ' + stObj.name + ' (' + stObj.id + ')',
             '📅 Date: ' + formatDateHuman(state.date),
             '⏰ Slot: ' + slotLabel,
-            '👥 Mode: ' + totals.mode.label,
+            '👥 Mode: ' + modeObj.label,
             '👤 Player: ' + playerName,
-            '📱 Phone: +91 ' + rawPhone,
-            '🎯 Game: ' + gamePref,
-            '🍿 Add-Ons: ' + snacksSummary,
-            '💳 Booking: ' + (state.holdType === 'PRIORITY' ? 'Priority UPI Lock (UTR: ' + utr + ')' : 'Standard Hold'),
-            '💰 Total: ₹' + totals.grandTotal + ' | Adv: ₹' + totals.advancePaid + ' | Counter: ₹' + totals.counterPayable,
-            '💬 [Open Customer WhatsApp](' + waChatUrl + ')'
-          ];
+            '📱 Phone: +91 ' + phoneRaw,
+            '🕹️ Game: ' + gamePref,
+            '🍿 Add-Ons: ' + snacksStr,
+            '💳 Booking: ' + (isPri ? 'Priority UPI (UTR: ' + utrVal + ')' : 'Standard Hold'),
+            '💰 Total: ₹' + grandTotal + ' | Adv: ₹' + advancePaid + ' | Counter: ₹' + counterPayable,
+            '💬 [Open Customer WhatsApp](' + waUrl + ')'
+          ].join('\n');
 
           fetch('/api/telegram', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ message: tgLines.join('\n') })
+            body: JSON.stringify({ message: tgMsg, text: tgMsg })
           }).catch(() => {});
 
-          // Save to Device Pass Wallet, Reset Snacks, Refresh Cloud State, Open Confirmed Pass + Burst
-          saveLocalBookingPass(bookingRecord);
+          // Reset form extras, save to local VIP Pass Wallet, celebrate!
           state.snackQty = {};
-          if (utrInput) utrInput.value = '';
           state.holdType = 'STANDARD';
+          if ($('upi-utr')) $('upi-utr').value = '';
           syncHoldTypeUI();
+          saveLocalBookingPass(record);
 
-          await fetchLiveAvailability({ date: state.date, silent: true });
           playSfx('success');
-          triggerPsSymbolBurst();
-          openConfirmedPassModal(bookingRecord);
+          triggerPsBurst();
+          openConfirmedPassModal(record);
+          await fetchLiveAvailability({ date: state.date, silent: true });
         } finally {
           if (btn) {
             btn.disabled = false;
             btn.textContent = 'CONFIRM & LOCK STATION →';
           }
+        }
+      }
+
+      // =========================================================================
+      // SHAREABLE FEATURES: SQUAD INVITE, GOOGLE CALENDAR & PNG STORY CARD
+      // =========================================================================
+      function buildSquadInviteUrl(b) {
+        const msg = [
+          '🎮 *RESPAWNX PS5 SQUAD INVITE!*',
+          'Locked *' + b.stationName + '* (' + b.modeLabel + ') for *' + (b.gamePref || 'PS5 Gaming') + '*!',
+          '📅 ' + formatDateHuman(b.date) + ' • ⏰ ' + b.slotLabel,
+          '🆔 Pass ID: ' + b.id,
+          '📍 Marian Paradise, 2nd Floor, Bikarnakatte, Mangaluru',
+          '🗺️ Maps: https://maps.app.goo.gl/UaCvAXCxYjRYMLee8',
+          'Reach 5 mins early! Book your own slot at https://respawnx.site'
+        ].join('\n');
+        return 'https://wa.me/?text=' + encodeURIComponent(msg);
+      }
+
+      function buildGoogleCalendarUrl(b) {
+        const [y, m, d] = String(b.date || LAUNCH_DATE).split('-').map(Number);
+        const startMin = typeof b.startMin === 'number' ? b.startMin : slotIdxToMin(b.startIdx);
+        const endMin = typeof b.endMin === 'number' ? b.endMin : slotIdxToMin(b.startIdx + b.durationBlocks);
+        const toCalStamp = (minsFromMidnightIST) => {
+          const utcMs = Date.UTC(y, m - 1, d, 0, minsFromMidnightIST) - 5.5 * 3600000;
+          const dt = new Date(utcMs);
+          return dt.getUTCFullYear() +
+            String(dt.getUTCMonth() + 1).padStart(2, '0') +
+            String(dt.getUTCDate()).padStart(2, '0') + 'T' +
+            String(dt.getUTCHours()).padStart(2, '0') +
+            String(dt.getUTCMinutes()).padStart(2, '0') + '00Z';
+        };
+        const title = 'RESPAWNX PS5 Session — ' + b.stationName + ' (' + b.id + ')';
+        const details = 'Pass ID: ' + b.id + '\nStation: ' + b.stationName + '\nMode: ' + b.modeLabel + '\nGame: ' + (b.gamePref || 'Any PS5 Title') + '\nCounter Payable: ₹' + b.counterPayable + '\nWebsite: https://respawnx.site';
+        const loc = 'RESPAWNX PS5 Gaming Café, Marian Paradise, 2nd Floor, Bikarnakatte, Mangaluru, Karnataka 575005';
+        return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+          '&text=' + encodeURIComponent(title) +
+          '&dates=' + toCalStamp(startMin) + '/' + toCalStamp(endMin) +
+          '&details=' + encodeURIComponent(details) +
+          '&location=' + encodeURIComponent(loc);
+      }
+
+      async function generateAndShareStoryCard(b) {
+        if (!b) return;
+        playSfx('click');
+        try {
+          const W = 900;
+          const H = 1200;
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) throw new Error('Canvas unavailable');
+
+          // Deep obsidian gradient backdrop
+          const bg = ctx.createLinearGradient(0, 0, W, H);
+          bg.addColorStop(0, '#090a12');
+          bg.addColorStop(0.5, '#120a14');
+          bg.addColorStop(1, '#07080d');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, W, H);
+
+          // Crimson & Emerald corner neon glows
+          const g1 = ctx.createRadialGradient(140, 160, 20, 140, 160, 420);
+          g1.addColorStop(0, 'rgba(255,42,60,0.34)');
+          g1.addColorStop(1, 'rgba(255,42,60,0)');
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, W, H);
+
+          const g2 = ctx.createRadialGradient(760, 1020, 20, 760, 1020, 420);
+          g2.addColorStop(0, 'rgba(16,185,129,0.24)');
+          g2.addColorStop(1, 'rgba(16,185,129,0)');
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle background grid
+          ctx.strokeStyle = 'rgba(255,255,255,0.035)';
+          ctx.lineWidth = 1;
+          for (let x = 0; x < W; x += 45) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+          }
+          for (let y = 0; y < H; y += 45) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+          }
+
+          // Top Brand Header
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ff2a3c';
+          ctx.font = '900 62px Orbitron, sans-serif';
+          ctx.fillText('RESPAWNX', W / 2, 128);
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '700 22px Rajdhani, sans-serif';
+          ctx.fillText('PS5 GAMING CAFÉ  •  BIKARNAKATTE, MANGALURU', W / 2, 168);
+
+          // Rounded Ticket Container
+          const rx = 74, ry = 225, rw = W - 148, rh = 770, rad = 34;
+          const drawRoundRect = (x, y, w, h, r) => {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+          };
+          drawRoundRect(rx, ry, rw, rh, rad);
+          ctx.fillStyle = 'rgba(14, 17, 29, 0.94)';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.58)';
+          ctx.stroke();
+
+          // Status Pill
+          drawRoundRect(W / 2 - 170, ry + 42, 340, 48, 24);
+          ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.5)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#34d399';
+          ctx.font = '700 22px Rajdhani, sans-serif';
+          ctx.fillText('●  VIP CONFIRMED PS5 PASS', W / 2, ry + 74);
+
+          // Station & Date/Time
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 50px Orbitron, sans-serif';
+          ctx.fillText(String(b.stationName || 'PS5 STATION 01'), W / 2, ry + 174);
+
+          ctx.fillStyle = '#34d399';
+          ctx.font = '700 32px Rajdhani, sans-serif';
+          ctx.fillText(formatDateHuman(b.date) + '  •  ' + String(b.slotLabel || ''), W / 2, ry + 230);
+
+          ctx.fillStyle = '#e4e4e7';
+          ctx.font = '600 26px Inter, sans-serif';
+          ctx.fillText(String(b.modeLabel || '1P Solo') + '  •  ' + String(b.gamePref || '4K QLED PS5 Gaming'), W / 2, ry + 280);
+
+          // Perforated Divider & Semicircle Notches
+          const divY = ry + 345;
+          ctx.save();
+          ctx.setLineDash([12, 10]);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(rx + 28, divY);
+          ctx.lineTo(rx + rw - 28, divY);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = '#090a12';
+          ctx.beginPath(); ctx.arc(rx, divY, 24, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(rx + rw, divY, 24, 0, Math.PI * 2); ctx.fill();
+
+          // Ticket Details Rows
+          const rows = [
+            ['PASS ID', String(b.id || 'RX-0000'), '#34d399'],
+            ['GAMER', String(b.playerName || 'Player'), '#ffffff'],
+            ['LOCK TYPE', b.holdType === 'PRIORITY' ? 'Priority UPI Lock' : 'Standard Hold', '#fcd34d'],
+            ['COUNTER DUE', '₹' + String(b.counterPayable ?? 0), '#ffffff'],
+            ['VENUE', 'Marian Paradise, 2nd Flr, Bikarnakatte', '#d4d4d8']
+          ];
+          let rowY = divY + 68;
+          rows.forEach(([lbl, val, clr]) => {
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#a1a1aa';
+            ctx.font = '700 22px Rajdhani, sans-serif';
+            ctx.fillText(lbl, rx + 46, rowY);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = clr;
+            ctx.font = '700 26px Inter, sans-serif';
+            ctx.fillText(val, rx + rw - 46, rowY);
+            rowY += 64;
+          });
+
+          // Footer Callout
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 30px Orbitron, sans-serif';
+          ctx.fillText('RESPAWNX.SITE', W / 2, 1076);
+          ctx.fillStyle = '#ff2a3c';
+          ctx.font = '700 24px Rajdhani, sans-serif';
+          ctx.fillText('TAG @RESPAWNX26 ON INSTAGRAM STORIES  •  OPEN DAILY 10 AM – 10 PM', W / 2, 1118);
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          if (!blob) throw new Error('Blob failed');
+
+          const fileName = 'RESPAWNX-Pass-' + (b.id || 'VIP') + '.png';
+          const file = new File([blob], fileName, { type: 'image/png' });
+
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: 'RESPAWNX PS5 VIP Pass (' + b.id + ')',
+              text: 'Locked ' + b.stationName + ' at RESPAWNX PS5 Gaming Café! Book yours at https://respawnx.site',
+              files: [file]
+            });
+            showToast('Story Card ready to share!', 'success');
+          } else {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast('VIP Story Card saved! Post it to IG Stories or WhatsApp Status.', 'success');
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('Could not export Story Card on this browser.', 'warning');
         }
       }
 
@@ -4083,8 +4410,11 @@
         const modal = $('pass-modal');
         const box = $('pass-details-box');
         const waBtn = $('pass-wa-btn');
+        const squadBtn = $('pass-squad-btn');
+        const calBtn = $('pass-cal-btn');
         if (!modal || !box) return;
 
+        state.lastBookingRecord = b;
         const snacksText = Array.isArray(b.snacks) && b.snacks.length
           ? b.snacks.map((s) => s.qty + 'x ' + s.name + ' (₹' + s.lineTotal + ')').join(', ')
           : 'None';
@@ -4114,6 +4444,8 @@
         if (waBtn) {
           waBtn.href = 'https://wa.me/' + CAFE_WA + '?text=' + encodeURIComponent(plainPass);
         }
+        if (squadBtn) squadBtn.href = buildSquadInviteUrl(b);
+        if (calBtn) calBtn.href = buildGoogleCalendarUrl(b);
         modal.classList.remove('hidden');
       }
 
@@ -4338,13 +4670,22 @@
                 '</div>' +
 
                 '<div class="vip-actions">' +
-                  '<button type="button" class="vip-action-btn copy-vip-pass-btn" data-pass-id="' + escapeHtml(b.id) + '">📋 COPY PASS ID</button>' +
-                  '<a href="https://maps.app.goo.gl/UaCvAXCxYjRYMLee8" target="_blank" rel="noopener noreferrer" class="vip-action-btn">📍 DIRECTIONS ↗</a>' +
+                  '<button type="button" class="vip-action-btn story-vip-pass-btn" data-pass-id="' + escapeHtml(b.id) + '">📸 STORY CARD</button>' +
+                  '<a href="' + escapeHtml(buildSquadInviteUrl(b)) + '" target="_blank" rel="noopener noreferrer" class="vip-action-btn">👥 INVITE SQUAD</a>' +
+                  '<a href="' + escapeHtml(buildGoogleCalendarUrl(b)) + '" target="_blank" rel="noopener noreferrer" class="vip-action-btn">📅 CALENDAR</a>' +
+                  '<button type="button" class="vip-action-btn copy-vip-pass-btn" data-pass-id="' + escapeHtml(b.id) + '">📋 COPY ID</button>' +
                 '</div>' +
               '</div>' +
             '</article>'
           );
         }).join('');
+
+        listEl.querySelectorAll('.story-vip-pass-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const found = passes.find((p) => p.id === btn.dataset.passId);
+            if (found) generateAndShareStoryCard(found);
+          });
+        });
 
         listEl.querySelectorAll('.copy-vip-pass-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -4363,26 +4704,51 @@
             showToast('Copied Pass ID ' + pid + '!', 'success');
           });
         });
+
+        // Lightweight 3D Touch-Tilt on VIP Pass Cards
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion) {
+          listEl.querySelectorAll('.vip-pass').forEach((card) => {
+            const applyTilt = (clientX, clientY) => {
+              const rect = card.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              const x = (clientX - rect.left) / rect.width - 0.5;
+              const y = (clientY - rect.top) / rect.height - 0.5;
+              card.style.transform = 'perspective(820px) rotateX(' + (-y * 7).toFixed(2) + 'deg) rotateY(' + (x * 9).toFixed(2) + 'deg) scale(1.01)';
+            };
+            const resetTilt = () => {
+              card.style.transform = 'perspective(820px) rotateX(0deg) rotateY(0deg) scale(1)';
+            };
+            card.addEventListener('pointermove', (ev) => {
+              if (ev.pointerType === 'mouse' || ev.buttons > 0) applyTilt(ev.clientX, ev.clientY);
+            });
+            card.addEventListener('touchmove', (ev) => {
+              if (ev.touches && ev.touches[0]) applyTilt(ev.touches[0].clientX, ev.touches[0].clientY);
+            }, { passive: true });
+            card.addEventListener('pointerleave', resetTilt);
+            card.addEventListener('touchend', resetTilt);
+            card.addEventListener('touchcancel', resetTilt);
+          });
+        }
       }
 
       async function openMyBookingsSheet() {
         const sheet = $('my-bookings-sheet');
-        const skeleton = $('my-bookings-skeleton');
+        const skel = $('my-bookings-skeleton');
         const listEl = $('my-bookings-list');
         if (!sheet) return;
-
         playSfx('click');
         state.mySheetOpen = true;
         sheet.classList.add('open');
         sheet.setAttribute('aria-hidden', 'false');
 
-        if (skeleton && listEl) {
-          skeleton.classList.remove('hidden');
+        if (skel && listEl) {
+          skel.classList.remove('hidden');
           listEl.classList.add('hidden');
         }
         await fetchLiveAvailability({ silent: true });
-        if (skeleton && listEl) {
-          skeleton.classList.add('hidden');
+        if (skel && listEl) {
+          skel.classList.add('hidden');
           listEl.classList.remove('hidden');
         }
         renderMyBookingsList();
@@ -4394,54 +4760,6 @@
         state.mySheetOpen = false;
         sheet.classList.remove('open');
         sheet.setAttribute('aria-hidden', 'true');
-      }
-
-      // =========================================================================
-      // FAQ ACCORDION
-      // =========================================================================
-      function renderFaqs() {
-        const list = $('faq-list');
-        if (!list) return;
-
-        list.innerHTML = FAQS.map((item, i) => (
-          '<div class="glass-card faq-item">' +
-            '<button type="button" class="faq-toggle" data-faq="' + i + '" aria-expanded="' + (i === 0 ? 'true' : 'false') + '">' +
-              '<span>' + escapeHtml(item.q) + '</span>' +
-              '<span class="text-crimson font-display" style="font-size:1.1rem;">' + (i === 0 ? '−' : '+') + '</span>' +
-            '</button>' +
-            '<div class="faq-body' + (i === 0 ? '' : ' hidden') + '">' + escapeHtml(item.a) + '</div>' +
-          '</div>'
-        )).join('');
-
-        list.querySelectorAll('.faq-toggle').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            playSfx('click');
-            const body = btn.nextElementSibling;
-            const icon = btn.querySelector('span:last-child');
-            const isHidden = body.classList.contains('hidden');
-            body.classList.toggle('hidden', !isHidden);
-            btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-            if (icon) icon.textContent = isHidden ? '−' : '+';
-          });
-        });
-      }
-
-      // =========================================================================
-      // OWNER SLOT ADMIN PANEL (PIN: 5542 — STRICT STEALTH DOUBLE-TAP COPYRIGHT)
-      // =========================================================================
-      async function saveSettingsToFirebase() {
-        try {
-          await fetch(FB_URL + '/settings.json', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              snacksEnabled: state.snacksEnabled,
-              menuItems: state.menuItems
-            })
-          });
-        } catch (err) {
-          showToast('Failed to sync menu settings to Firebase.', 'error');
-        }
       }
 
       function openAdminModal() {
@@ -4893,17 +5211,39 @@
                 '👤 <strong>' + escapeHtml(b.playerName) + '</strong> (' + escapeHtml(b.phone) + ') &bull; ' + escapeHtml(b.modeLabel) +
                 '<br/>🍿 Add-Ons: ' + escapeHtml(snacksTxt) + ' &bull; Counter: <strong>₹' + b.counterPayable + '</strong> (Total ₹' + b.grandTotal + ')' +
               '</div>' +
-              (!isCancelled
-                ? '<div style="display:flex;justify-content:flex-end;">' +
-                    '<button type="button" class="mini-btn red admin-cancel-booking" data-id="' + escapeHtml(b.id) + '">CANCEL &amp; FREE SLOT</button>' +
-                  '</div>'
-                : '') +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;">' +
+                (!isCancelled
+                  ? '<button type="button" class="mini-btn red admin-cancel-booking" data-id="' + escapeHtml(b.id) + '">CANCEL &amp; FREE SLOT</button>'
+                  : '') +
+                '<button type="button" class="mini-btn admin-delete-booking" data-id="' + escapeHtml(b.id) + '" title="Permanently delete booking">🗑️ DELETE</button>' +
+              '</div>' +
             '</div>'
           );
         }).join('');
 
         listEl.querySelectorAll('.admin-cancel-booking').forEach((btn) => {
           btn.addEventListener('click', () => cancelAndFreeBooking(btn.dataset.id));
+        });
+
+        listEl.querySelectorAll('.admin-delete-booking').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.armed !== '1') {
+              btn.dataset.armed = '1';
+              btn.classList.add('red');
+              btn.textContent = 'TAP AGAIN TO DELETE';
+              setTimeout(() => {
+                if (btn.isConnected && btn.dataset.armed === '1') {
+                  btn.dataset.armed = '0';
+                  btn.classList.remove('red');
+                  btn.textContent = '🗑️ DELETE';
+                }
+              }, 4000);
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'DELETING...';
+            deleteBookingPermanently(btn.dataset.id);
+          });
         });
       }
 
@@ -4929,6 +5269,33 @@
           await fetchLiveAvailability({ date: state.date, silent: true });
         } catch (err) {
           showToast('Error cancelling booking. Please retry.', 'error');
+        }
+      }
+
+      async function deleteBookingPermanently(bookingId) {
+        const b = normalizeBookingRecord(bookingId, state.cloudBookings[bookingId]);
+        if (!b) return;
+
+        try {
+          // Also free any active slotLocks if deleting a non-cancelled booking
+          if (b.status !== 'CANCELLED') {
+            const indices = [];
+            for (let i = 0; i < b.durationBlocks; i++) {
+              indices.push(b.startIdx + i);
+            }
+            await rollbackSlotBlocks(b.date, b.stationId, indices);
+          }
+
+          await fetch(FB_URL + '/bookings/' + encodeURIComponent(bookingId) + '.json', {
+            method: 'DELETE'
+          });
+
+          delete state.cloudBookings[bookingId];
+          playSfx('success');
+          showToast('Booking ' + bookingId + ' permanently deleted.', 'success');
+          await fetchLiveAvailability({ date: state.date, silent: true });
+        } catch (err) {
+          showToast('Error deleting booking. Please retry.', 'error');
         }
       }
 
@@ -4960,14 +5327,22 @@
           });
         });
 
-        // Game Category Filter Buttons
-        document.querySelectorAll('.filter-btn').forEach((btn) => {
+        // Tappable Hero 4-Bay PS5 Radar Shortcut
+        document.querySelectorAll('#hero-bay-radar .bay-radar-cell').forEach((btn) => {
           btn.addEventListener('click', () => {
             playSfx('click');
-            state.activeGameFilter = btn.dataset.filter || 'all';
-            document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderGames();
+            const bayId = btn.dataset.bay || 'S1';
+            state.stationId = bayId;
+            renderStations();
+            updateSummary();
+            const bookSection = $('book');
+            if (bookSection) bookSection.scrollIntoView({ behavior: 'smooth' });
+            showToast(
+              btn.classList.contains('busy')
+                ? bayId + ' is currently in session — pick a free time or another bay!'
+                : 'Selected ' + bayId + ' — choose your time & lock your slot!',
+              'info'
+            );
           });
         });
 
@@ -5099,7 +5474,13 @@
         // Confirmed Pass Modal Controls
         const passCloseBtn = $('pass-close-btn');
         const passCopyBtn = $('pass-copy-btn');
+        const passStoryBtn = $('pass-story-btn');
         const passModal = $('pass-modal');
+        if (passStoryBtn) {
+          passStoryBtn.addEventListener('click', () => {
+            if (state.lastBookingRecord) generateAndShareStoryCard(state.lastBookingRecord);
+          });
+        }
         if (passCloseBtn && passModal) {
           passCloseBtn.addEventListener('click', () => passModal.classList.add('hidden'));
         }
